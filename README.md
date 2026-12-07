@@ -19,7 +19,7 @@ online versions retain their labels.
 Co-first authorship and corresponding authorship are separate roles.
 
 The site introduces experimental and computational contributions before the
-publication list, research examples, and career history. Public images are
+research examples, publication list, and career history. Public images are
 limited to the professional headshot, academic activities, institutional logos,
 and research figures. Personal-life galleries and their deployed assets have
 been removed; local preservation copies are excluded from Git.
