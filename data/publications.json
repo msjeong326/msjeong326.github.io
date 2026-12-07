@@ -1,5 +1,5 @@
 {
-  "updated": "2026-10-29",
+  "updated": "2026-12-07",
   "scope": "Published journal articles and publicly available early online articles; issue year is preserved for future-dated journal issues.",
   "publications": [
     {
@@ -63,8 +63,8 @@
       "doi": "10.1016/j.watres.2026.127235",
       "title": "Antibiotic resistance gene classes show no detectable shift despite extensive microcystin-associated river microbiome reorganization",
       "journal": "Water Research",
-      "year": 2026,
-      "volume": null,
+      "year": 2027,
+      "volume": "309",
       "issue": null,
       "pages": "127235",
       "article_number": "127235",
@@ -106,17 +106,54 @@
       "co_first_author": true,
       "corresponding_author": false,
       "online_status": {
-        "en": "Published online · October 29, 2026",
-        "ko": "온라인 공개 · 2026년 10월 29일"
+        "en": "Online October 29, 2026 · January 2027 issue",
+        "ko": "2026년 10월 29일 온라인 공개 · 2027년 1월호"
       },
       "source": "https://api.crossref.org/works/10.1016/j.watres.2026.127235",
-      "checked": "2026-10-29",
+      "checked": "2026-12-07",
       "figure": "figs/nakdong-arg-manuscript-figure-1.png",
       "figure_label": "Author manuscript · Figure 1",
       "figure_status": "existing",
       "figure_note": "Author-provided manuscript Figure 1; retained original image, not a verified publisher-layout reproduction.",
       "figure_sha256": "91ac4bec93adb77cdfb5576ac670c8a493989530d5b4c7c33dba6bb8b3b5657b",
       "figure_verified_at": "2026-10-29"
+    },
+    {
+      "doi": "10.1186/s40793-026-00991-8",
+      "title": "Temporal phyllosphere microbiome and leaf metabolome responses to powdery mildew infection in cucumber",
+      "journal": "Environmental Microbiome",
+      "year": 2026,
+      "volume": null,
+      "issue": null,
+      "pages": null,
+      "article_number": null,
+      "authors": [
+        {
+          "display": "Jeong, M.",
+          "self": true
+        },
+        {
+          "display": "Lee, S.",
+          "self": false
+        },
+        {
+          "display": "Shin, J.H.",
+          "self": false
+        }
+      ],
+      "first_author": true,
+      "co_first_author": false,
+      "corresponding_author": false,
+      "online_status": {
+        "en": "Article in press · November 25, 2026",
+        "ko": "온라인 선공개 · 2026년 11월 25일"
+      },
+      "source": "https://link.springer.com/article/10.1186/s40793-026-00991-8",
+      "checked": "2026-12-07",
+      "figure_status": "publisher",
+      "figure_external_url": "https://link.springer.com/content/pdf/10.1186/s40793-026-00991-8_reference.pdf#page=6",
+      "figure_note": "Figure 1 in the publisher Article in Press PDF; publisher HTML has no standalone article figures as of 2026-12-07.",
+      "figure_verified_at": "2026-12-07"
     },
     {
       "doi": "10.3390/w18212705",
@@ -313,6 +350,44 @@
       "figure_status": "available",
       "figure_sha256": "430c55a73fa71eadd71984e0c77d86a210dfbc631018449a27907d7770c8e0db",
       "figure_verified_at": "2026-10-28"
+    },
+    {
+      "doi": null,
+      "article_url": "https://ebook-product.kyobobook.co.kr/dig/epd/scholardetail/product?cmdtcode=4010073300240",
+      "title": "Sampling-method-driven differences in cyanobacterial measurements in the Nakdong River: a comparison of Algal Alert System data with shoreline surface sampling",
+      "title_ko": "채수 방법에 따른 낙동강 남조류 관측값의 차이: 조류경보제 자료와 연안 표층 조사의 비교",
+      "journal": "Nexus: Sustainability and Transition",
+      "journal_ko": "지속가능전환연구",
+      "year": 2026,
+      "volume": "1",
+      "issue": "1",
+      "pages": "107–118",
+      "article_number": null,
+      "authors": [
+        {
+          "display": "Jeong, S.Y.",
+          "self": false
+        },
+        {
+          "display": "Jeong, M.",
+          "self": true
+        },
+        {
+          "display": "Lee, S.",
+          "self": false
+        }
+      ],
+      "first_author": false,
+      "co_first_author": false,
+      "corresponding_author": false,
+      "online_status": {
+        "en": "In Korean with English abstract",
+        "ko": "국내 학술지 · 국문 논문"
+      },
+      "source": "https://ebook-product.kyobobook.co.kr/dig/epd/scholardetail/product?cmdtcode=4010073300240",
+      "checked": "2026-12-07",
+      "figure_status": "unavailable",
+      "figure_note": "Publisher-authorized Kyobo journal record verifies title, authors, volume 1(1), pages 107–118 and 2026-09-30 publication. Full text is paid access; no public figure asset verified."
     },
     {
       "doi": "10.1016/j.jfoodeng.2025.112764",

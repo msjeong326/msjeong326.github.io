@@ -11,10 +11,18 @@ Current appointment: Postdoctoral Researcher, Department of Plant Sciences,
 University of California, Davis, Melotto Lab. Sejong Science Fellow and
 Postdoctoral Researcher, Kyungpook National University.
 
-The publication inventory was checked against publisher-deposited DOI metadata
-on October 27, 2026. It contains 35 published or publicly available online
-articles. Future issue dates and early online versions retain their labels.
+The publication inventory was updated on December 7, 2026 against publisher
+metadata and the journal's authorized distributor. It contains 39 published or
+publicly available online articles: 38 DOI records and one domestic journal
+record linked to its official distribution page. Future issue dates and early
+online versions retain their labels.
 Co-first authorship and corresponding authorship are separate roles.
+
+The site introduces experimental and computational contributions before the
+publication list, research examples, and career history. Public images are
+limited to the professional headshot, academic activities, institutional logos,
+and research figures. Personal-life galleries and their deployed assets have
+been removed; local preservation copies are excluded from Git.
 
 `data/publications.json` is the shared public inventory. After verifying a new
 record with its publisher, update that file, the update date, and any headline

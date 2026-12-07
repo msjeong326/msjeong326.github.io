@@ -1,0 +1,7 @@
+# Local project records and preserved originals are never website assets.
+/99_관리/
+/90_아카이브/
+/SESSION_NOTES.md
+/00_작업안내.md
+__pycache__/
+*.pyc

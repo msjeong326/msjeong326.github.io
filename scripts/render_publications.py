@@ -81,6 +81,8 @@ def validate_figures(items: list[dict]) -> None:
 def render_item(item: dict, language: str) -> str:
     """Keep publication roles independent of the author's byline position."""
     korean = language == "ko"
+    title = item.get("title_ko", item["title"]) if korean else item["title"]
+    journal = item.get("journal_ko", item["journal"]) if korean else item["journal"]
     first = item["first_author"] or item["co_first_author"]
     lead = first or item["corresponding_author"]
     types = ["lead" if lead else "coauthor"]
@@ -112,19 +114,21 @@ def render_item(item: dict, language: str) -> str:
         figure += f' data-fig-cap="{html.escape(caption, quote=True)}"'
     classes = "pub-item first-author" if first else "pub-item"
     citation = ", ".join(filter(None, [
-        item["journal"],
+        journal,
         str(item.get("volume") or "") + (
             f'({item["issue"]})' if item.get("issue") else ""
         ),
         item.get("article_number") or item.get("pages") or "",
     ]))
-    doi = html.escape(item["doi"], quote=True)
-    article_url = item.get("article_url") or f"https://doi.org/{item['doi']}"
+    doi = html.escape(item.get("doi") or "", quote=True)
+    article_url = item.get("article_url") or (
+        f"https://doi.org/{item['doi']}" if item.get("doi") else ""
+    )
     if urlparse(article_url).scheme != "https" or not urlparse(article_url).netloc:
         raise ValueError(f"Invalid article URL: {item['doi']}")
     article_url = html.escape(article_url, quote=True)
     return f'''                    <div class="{classes}" data-type="{' '.join(types)}" data-doi="{doi}"{figure}>
-                        <div class="pub-title"><a href="{article_url}" target="_blank" rel="noopener">{html.escape(item['title'])}</a></div>
+                        <div class="pub-title"><a href="{article_url}" target="_blank" rel="noopener">{html.escape(title)}</a></div>
                         <div class="pub-authors">{', '.join(authors)} ({item['year']})</div>
                         <div class="pub-meta"><span class="pub-journal">{html.escape(citation)}</span> {' '.join(badges)} {figure_control(item, language)}</div>
                     </div>'''
@@ -168,7 +172,7 @@ def render_section(data: dict, language: str) -> str:
         if korean else "Early online articles are labeled separately."
     )
     show = "전체 논문 보기" if korean else "Show All Publications"
-    title = "논문 실적" if korean else "Publication Record"
+    title = "연구 논문" if korean else "Publications"
     pubitems = "\n".join(render_item(x, language) for x in items)
     return f'''{START}
 <section class="section section--alt" id="publications">
@@ -202,9 +206,15 @@ def main() -> None:
     parser.add_argument("--check", action="store_true", help="Fail if either page needs regeneration")
     args = parser.parse_args()
     data = json.loads((ROOT / "data/publications.json").read_text())
-    dois = [x["doi"].lower() for x in data["publications"]]
+    dois = [x["doi"].lower() for x in data["publications"] if x.get("doi")]
     if len(dois) != len(set(dois)):
         raise ValueError("Duplicate DOI in publication inventory")
+    identifiers = [
+        x["doi"].lower() if x.get("doi") else x.get("article_url")
+        for x in data["publications"]
+    ]
+    if not all(identifiers) or len(identifiers) != len(set(identifiers)):
+        raise ValueError("Missing or duplicate publication identifier")
     validate_figures(data["publications"])
     for language, filename in [("en", "index.html"), ("ko", "ko/index.html")]:
         path = ROOT / filename
@@ -217,7 +227,7 @@ def main() -> None:
             raise SystemExit(f"Publication section is stale: {filename}")
         if not args.check:
             path.write_text(rendered)
-    print(f"PASS: both languages contain the same {len(dois)} unique DOI records")
+    print(f"PASS: both languages contain the same {len(identifiers)} articles ({len(dois)} DOIs)")
 
 
 if __name__ == "__main__":
