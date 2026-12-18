@@ -496,7 +496,7 @@
 
     /* Media Gallery */
     .media-grid {
-        display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:1.25rem;
+        display:grid; grid-template-columns:repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap:1.25rem;
     }
     .media-card {
         background:var(--bg-card); border:1px solid var(--border-color);
@@ -506,6 +506,17 @@
     .media-card:hover { border-color:var(--accent); transform:translateY(-2px); box-shadow:0 4px 12px rgba(0,0,0,0.06); }
     .media-img-wrap { width:100%; aspect-ratio:16/9; overflow:hidden; background:var(--bg-secondary); }
     .media-img { width:100%; height:100%; object-fit:cover; }
+    .media-interview {
+        display:flex; flex-direction:column; justify-content:center; align-items:flex-start;
+        padding:0 1.25rem; position:relative; isolation:isolate;
+        background:linear-gradient(120deg, #102746, #1e4790); color:white;
+    }
+    .media-interview::after {
+        content:"“"; position:absolute; right:0.03em; top:0.02em; z-index:-1;
+        font: bold 12rem/1 Georgia, serif; color:rgba(255,255,255,0.09);
+    }
+    .media-interview span { font:600 0.84rem/1.4 var(--font-mono); letter-spacing:0.14em; color:#bcd7ff; }
+    .media-interview strong { margin-top:0.25rem; font-size:1.45rem; line-height:1.2; letter-spacing:-0.03em; }
     .media-body { padding:1rem 1.25rem; }
     .media-date { font-size:0.8rem; font-weight:600; color:var(--text-tertiary); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:0.3rem; }
     .media-title { font-size:0.92rem; font-weight:700; line-height:1.4; margin-bottom:0.3rem; color:var(--text-primary); }
@@ -1518,10 +1529,10 @@
                     <a class="research-focus-evidence" href="https://doi.org/10.1038/s41598-024-83295-6" target="_blank" rel="noopener">논문 보기 <span aria-hidden="true">↗</span></a>
                 </div>
                 <figure class="research-focus-figure">
-                    <a href="../figs/ai-yolov8-figure-7.jpg" data-image-viewer aria-haspopup="dialog" aria-label="그림 확대: Figure 7: 콩 영양 결핍 탐지를 위한 YOLOv8 네트워크 구조">
-                        <img src="../figs/ai-yolov8-figure-7.jpg" width="798" height="715" loading="lazy" decoding="async" alt="Figure 7: 콩 영양 결핍 탐지를 위한 YOLOv8 네트워크 구조">
+                    <a href="../figs/ai-yolov8-figure-4.jpg" data-image-viewer aria-haspopup="dialog" aria-label="그림 확대: Figure 4. YOLOv8s로 콩 잎의 질소·인·칼륨 결핍과 정상 대조군을 구분한 결과">
+                        <img src="../figs/ai-yolov8-figure-4.jpg" width="1888" height="1786" loading="lazy" decoding="async" alt="Figure 4. YOLOv8s로 콩 잎의 질소·인·칼륨 결핍과 정상 대조군을 구분한 결과">
                     </a>
-                    <figcaption>Jeong et al. · Scientific Reports (2025) · Figure 7<div class="research-figure-links"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12012061/#Fig7" target="_blank" rel="noopener">그림 출처</a><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a></div></figcaption>
+                    <figcaption>Jeong et al. · Scientific Reports (2025) · Figure 4<div class="research-figure-links"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12012061/#Fig4" target="_blank" rel="noopener">그림 출처</a><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a></div></figcaption>
                 </figure>
             </article>
         </div>
@@ -2176,6 +2187,17 @@
             <h2 class="section-title">뉴스 &amp; 미디어</h2>
         </div>
         <div class="media-grid reveal">
+            <a class="media-card" href="https://www.ibric.org/bric/hanbitsa/han-interview.do?mode=view&amp;id=103965&amp;authorId=54422" hreflang="ko" target="_blank" rel="noopener">
+                <div class="media-img-wrap media-interview">
+                    <span>BRIC</span>
+                    <strong>한빛사 인터뷰</strong>
+                </div>
+                <div class="media-body">
+                    <div class="media-date">2026.11.13</div>
+                    <div class="media-title">낙동강의 녹조 독소와 항생제 내성 유전자는 어떤 관계가 있을까?</div>
+                    <div class="media-source">정민수 · UC Davis, 경북대학교</div>
+                </div>
+            </a>
             <a class="media-card" href="https://www.knu.ac.kr/wbbs/wbbs/bbs/btin/viewBtin.action?bbs_cde=28&btin.bbs_cde=28&btin.doc_no=1336954&btin.appl_no=000000&btin.page=1&menu_idx=214" target="_blank" rel="noopener">
                 <div class="media-img-wrap">
                     <img src="../news-sejong.jpg" alt="경북대 세종과학펠로우십 2026" class="media-img" loading="lazy" width="468" height="320">
