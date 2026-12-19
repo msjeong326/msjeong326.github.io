@@ -1,0 +1,200 @@
+/* The workflow remains readable before scripts load and in print. */
+.workflow-track {
+    margin-block-start: 2.5rem;
+}
+.about-pipeline {
+    position: relative;
+    padding: clamp(2.1rem, 4vw, 3.1rem) 1.15rem;
+    border: 1px solid var(--border-color);
+    border-radius: 1.1rem;
+    background: linear-gradient(160deg, #fafbfd, #f4f7fc);
+    text-align: center;
+}
+.pipe-label {
+    font-size: clamp(1.4rem, 2.6vw, 2rem);
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+}
+.pipe-desc {
+    margin: 0.65rem auto 0;
+    color: var(--text-secondary);
+    font-size: clamp(0.9rem, 1.25vw, 1rem);
+    line-height: 1.6;
+    text-wrap: balance;
+}
+.pipe-steps {
+    --disc: 3.1rem;
+    --gap: calc(var(--disc) / 2 + 0.85rem);
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin: 2.4rem auto 0;
+    padding: 0;
+    list-style: none;
+}
+.pipe-step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    min-width: 0;
+}
+.pipe-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: var(--disc);
+    height: var(--disc);
+    border-radius: 50%;
+    background: var(--bg-primary);
+    color: #385682;
+    box-shadow: inset 0 0 0 1px #dce3ef;
+}
+.pipe-icon svg { width: 54%; height: 54%; }
+.pipe-copy {
+    min-width: 0;
+    max-width: 100%;
+    line-height: 1.45;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+}
+.pipe-step-title {
+    font-weight: 670;
+    font-size: clamp(0.89rem, 1.42vw, 0.98rem);
+    letter-spacing: -0.022em;
+}
+.pipe-step-desc {
+    margin-top: 0.25rem;
+    font-size: clamp(0.76rem, 1.22vw, 0.83rem);
+    color: var(--text-secondary);
+    letter-spacing: -0.01em;
+}
+.pipe-step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: calc(50% + var(--gap));
+    top: calc(var(--disc) / 2 - 5px);
+    width: calc(100% - 2 * var(--gap));
+    height: 10px;
+    background: linear-gradient(to right, var(--accent) var(--flow, 0%), #bdcadc 0);
+    clip-path: polygon(0 42%, calc(100% - 5px) 42%, calc(100% - 8px) 0,
+        100% 50%, calc(100% - 8px) 100%, calc(100% - 5px) 58%, 0 58%);
+}
+
+@media (max-width: 959px) {
+    .about-pipeline { padding: 1.85rem clamp(0.9rem, 4vw, 2rem) 2.1rem; }
+    .pipe-desc { max-width: 35rem; }
+    .pipe-steps {
+        --disc: 2.5rem;
+        --row-gap: 1.85rem;
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: var(--row-gap);
+        max-width: 19rem;
+        margin-top: 1.8rem;
+    }
+    .pipe-step {
+        flex-direction: row;
+        gap: clamp(0.75rem, 4.5vw, 1.4rem);
+        text-align: left;
+    }
+    .pipe-step:not(:last-child)::after {
+        top: calc(100% + 0.28rem);
+        left: calc(var(--disc) / 2 - 5px);
+        width: 10px;
+        height: calc(var(--row-gap) - 0.56rem);
+        background: linear-gradient(to bottom, var(--accent) var(--flow, 0%), #bdcadc 0);
+        clip-path: polygon(42% 0, 58% 0, 58% calc(100% - 4px), 100% calc(100% - 7px),
+            50% 100%, 0 calc(100% - 7px), 42% calc(100% - 4px));
+    }
+    .pipe-copy { transform-origin: left center; padding-right: 0.65rem; }
+    .pipe-step-title { font-size: clamp(0.9rem, 4.4vw, 1.05rem); }
+    .pipe-step-desc { font-size: clamp(0.78rem, 3.85vw, 0.89rem); margin-top: 0.12rem; }
+}
+
+/* Reserve a short dwell only where the full workflow fits on screen. */
+@media screen and (min-width: 960px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+    .workflow-track.is-animated::after {
+        content: "";
+        display: block;
+        height: min(48vh, 480px);
+    }
+    .is-animated .about-pipeline {
+        position: sticky;
+        top: max(76px, 31vh);
+    }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+    .workflow-track { scroll-margin-top: max(0px, calc(52vh - 16rem)); }
+    @media (min-width: 960px) {
+        .workflow-track { scroll-margin-top: max(0px, calc(76vh - 18rem)); }
+    }
+    .is-animated .pipe-icon {
+        transform: scale(calc(1 + 0.26 * var(--weight, 0)));
+        transition: color 220ms, background-color 220ms, box-shadow 220ms;
+    }
+    .is-animated .pipe-copy {
+        transform: scale(calc(1 + 0.13 * var(--weight, 0)));
+    }
+    .is-animated .pipe-step-title { transition: color 220ms; }
+    .pipe-step.is-current .pipe-icon {
+        color: white;
+        background-color: var(--accent);
+        box-shadow: 0 0 0 5px rgb(37 99 235 / 8%), 0 5px 14px rgb(37 99 235 / 12%);
+    }
+    .pipe-step.is-current .pipe-step-title { color: #1d4ed8; }
+
+    /* Rows advance with the viewport. Keep the upper reading area still. */
+    @supports (animation-timeline: view()) and (animation-range: cover 0% cover 18%) {
+        .scroll-grow {
+            animation: enter-section 1s cubic-bezier(.25,.55,.38,1) backwards;
+            animation-timeline: view();
+            animation-range: cover var(--begin, 0%) cover var(--end, 18%);
+        }
+        .about-intro > .scroll-grow { --start-size: 0.94; --end: 22%; }
+        .about-intro > .scroll-grow:lang(en), .timeline-content.scroll-grow,
+        .research-focus-copy.scroll-grow { transform-origin: left center; }
+        .timeline-content.scroll-grow { --start-size: 0.94; }
+        .research-focus-figure.scroll-grow, .activity-photo-card.scroll-grow {
+            --start-size: 0.87;
+            --end: 23%;
+        }
+        .card.scroll-grow, .skill-group.scroll-grow, .media-card.scroll-grow { --start-size: 0.9; }
+        @media (min-width: 769px) {
+            .card.scroll-grow:nth-child(even), .skill-group.scroll-grow:nth-child(3n+2),
+            .media-card.scroll-grow:nth-child(2), .research-focus-figure.scroll-grow {
+                --begin: 3%;
+                --end: 24%;
+            }
+            .skill-group.scroll-grow:nth-child(3n+3), .media-card.scroll-grow:nth-child(3) {
+                --begin: 6%;
+                --end: 27%;
+            }
+        }
+    }
+    .scroll-enter {
+        animation: enter-section 680ms cubic-bezier(.2,.72,.24,1) var(--delay, 0ms) backwards;
+    }
+    .scroll-enter:focus-within, .scroll-grow:focus-within { animation: none; }
+    .section-header.scroll-enter { --start-size: 0.92; transform-origin: left center; }
+    #about .section-header.scroll-enter:lang(ko) { transform-origin: center; }
+    .research-focus-figure.scroll-enter, .activity-photo-card.scroll-enter,
+    .skill-group.scroll-enter, .media-card.scroll-enter, .card.scroll-enter { --start-size: 0.9; }
+    @keyframes enter-section {
+        from { opacity: 0.14; transform: translateY(26px) scale(var(--start-size, 0.97)); }
+        to { opacity: 1; transform: none; }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .back-to-top, .pub-preview, .pub-thumb, .media-card { transition: none; }
+    .media-card:hover, .pub-item[data-fig]:hover .pub-thumb { transform: none; }
+}
+
+@media print {
+    .about-pipeline { background: none; break-inside: avoid; }
+}

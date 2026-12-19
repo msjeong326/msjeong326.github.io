@@ -507,34 +507,7 @@
         color:var(--text-primary); letter-spacing:-0.01em;
     }
     .about-card-desc { font-size:0.88rem; color:var(--text-secondary); line-height:1.65; }
-    .about-pipeline {
-        margin-top:2rem; padding:1.5rem;
-        background:linear-gradient(135deg, var(--accent-light) 0%, rgba(37,99,235,0.08) 100%);
-        border:1px solid rgba(37,99,235,0.2); border-radius:var(--radius-md);
-    }
-    .pipe-label {
-        font-size:1.15rem; font-weight:800; color:var(--accent);
-        text-align:center; margin-bottom:0.3rem;
-    }
-    .pipe-desc {
-        font-size:0.88rem; color:var(--text-secondary); text-align:center;
-        margin-bottom:1.25rem; line-height:1.6;
-    }
-    .pipe-steps {
-        display:flex; align-items:flex-start; gap:0; justify-content:center;
-    }
-    .pipe-step { flex:1; text-align:center; }
-    .pipe-step-title {
-        font-size:0.82rem; font-weight:700; color:var(--text-primary); margin-bottom:0.25rem;
-    }
-    .pipe-step-desc {
-        font-size:0.8rem; color:var(--text-tertiary); line-height:1.4;
-    }
-    .pipe-arrow {
-        color:var(--accent); font-size:1.1rem; font-weight:700;
-        padding:0 0.4rem; padding-top:0.1rem; flex-shrink:0;
-    }
-
+    /* Cards */
     .card-grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:1.25rem; }
     .card {
         background:var(--bg-card); border:1px solid var(--border-color);
@@ -780,9 +753,6 @@
     }
     .back-to-top.visible { opacity:1; transform:translateY(0); }
 
-    .reveal { opacity:0; transform:translateY(20px); transition:opacity 0.6s ease, transform 0.6s ease; }
-    .reveal.visible { opacity:1; transform:translateY(0); }
-
     @media (max-width: 1023px) {
         .gnb-menu { display:none; }
         .gnb-menu.open {
@@ -875,12 +845,6 @@
         line-height: 1.65;
         color: var(--text-secondary);
     }
-    #about .about-pipeline {
-        background: var(--bg-primary);
-        border: 1px solid var(--border-color);
-        border-radius: 8px;
-    }
-
     .card {
         border-radius: 8px;
         border-color: var(--border-color);
@@ -952,9 +916,6 @@
     .gnb-menu > li > a { font-family: var(--font-sans); }
 
     @media (max-width: 768px) {
-        .pipe-steps { display: grid; grid-template-columns: 1fr; gap: 0.8rem; }
-        .pipe-step { text-align: left; }
-        .pipe-arrow { display: none; }
         .pub-tabs {
             flex-wrap: wrap;
             gap: 0.35rem 0.75rem;
@@ -1193,7 +1154,7 @@
         border: 1px solid var(--border-color); border-radius: 6px;
     }
     .research-focus-figure img {
-        display: block; width: auto; height: auto; max-width: 100%; max-height: 300px;
+        display: block; width: 100%; height: auto; object-fit: contain; max-height: 300px;
     }
     .research-focus-figure figcaption { margin-top: 0.65rem; font-size: 0.7rem; line-height: 1.6; color: var(--text-secondary); }
     .research-figure-links { display: flex; flex-wrap: wrap; gap: 0.3rem 0.8rem; margin-top: 0.25rem; }
@@ -1253,6 +1214,8 @@
     .contact-value > .email-list { width: 100%; }
     .email-disclosure-result { display: block; max-width: 100%; padding: 0.35rem 0; min-height: 2.1rem; line-height: 1.65; }
     </style>
+    <link rel="stylesheet" href="../assets/scroll-motion.css">
+    <script defer src="../assets/scroll-motion.js"></script>
 </head>
 <body>
 
@@ -1352,34 +1315,57 @@
             <p>작물의 변화를 영상으로 측정하고, 식물과 미생물의 <strong>멀티오믹스 데이터</strong>를 함께 분석합니다. <span>실험 설계부터 결과 해석까지 연구팀과 협업하며, 재현&nbsp;가능한 분석 파이프라인을 구축합니다.</span></p>
             <p>UC&nbsp;Davis에서는 상추에 병이 생길 때 미생물 군집이 어떻게 달라지는지 연구합니다. <span>이 변화가 <strong>농산물 안전성과 인간 건강</strong>에 어떤 의미가 있는지 살펴봅니다.</span></p>
         </div>
-        <div class="about-pipeline reveal">
-            <div class="pipe-label">연구팀에 기여할 수 있는 일</div>
-            <div class="pipe-desc">검증할 질문을 세우고, 실험과 재현 가능한 분석을 거쳐 생물학적으로 해석합니다.</div>
-            <div class="pipe-steps">
-                <div class="pipe-step">
-                    <div class="pipe-step-title">실험 설계</div>
-                    <div class="pipe-step-desc">무균 시스템, 포장 시험</div>
-                </div>
-                <div class="pipe-arrow">&rarr;</div>
-                <div class="pipe-step">
-                    <div class="pipe-step-title">DNA 추출 &amp; 시퀀싱</div>
-                    <div class="pipe-step-desc">WMS, 앰플리콘, ddPCR</div>
-                </div>
-                <div class="pipe-arrow">&rarr;</div>
-                <div class="pipe-step">
-                    <div class="pipe-step-title">파이프라인 구축</div>
-                    <div class="pipe-step-desc">QIIME2, MAG, eggNOG</div>
-                </div>
-                <div class="pipe-arrow">&rarr;</div>
-                <div class="pipe-step">
-                    <div class="pipe-step-title">통계 분석</div>
-                    <div class="pipe-step-desc">R, DESeq2, varpart</div>
-                </div>
-                <div class="pipe-arrow">&rarr;</div>
-                <div class="pipe-step">
-                    <div class="pipe-step-title">AI &amp; 딥러닝</div>
-                    <div class="pipe-step-desc">PyTorch, GNN, YOLO</div>
-                </div>
+        <div class="workflow-track" id="workflow">
+            <div class="about-pipeline">
+                <h3 class="pipe-label">연구팀에 기여할 수 있는 일</h3>
+                <p class="pipe-desc">검증할 질문을 세우고, 실험과 재현 가능한 분석을 거쳐 생물학적으로 해석합니다.</p>
+                <ol class="pipe-steps" role="list">
+                    <li class="pipe-step">
+                        <span class="pipe-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.3 18.3A1.8 1.8 0 0 0 5.9 21h12.2a1.8 1.8 0 0 0 1.6-2.7L14 9V3M7.8 13h8.4"/><path d="M11 17h.01M14 18h.01"/></svg>
+                        </span>
+                        <div class="pipe-copy">
+                            <div class="pipe-step-title">실험 설계</div>
+                            <div class="pipe-step-desc">무균 시스템, 포장 시험</div>
+                        </div>
+                    </li>
+                    <li class="pipe-step">
+                        <span class="pipe-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3c0 10 14 8 14 18M19 3c0 10-14 8-14 18M6 6h12M9 9h6m-6 6h6m-9 3h12"/></svg>
+                        </span>
+                        <div class="pipe-copy">
+                            <div class="pipe-step-title">DNA 추출 &amp; 시퀀싱</div>
+                            <div class="pipe-step-desc">WMS, 앰플리콘, ddPCR</div>
+                        </div>
+                    </li>
+                    <li class="pipe-step">
+                        <span class="pipe-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><path d="M6 9v7a2 2 0 0 0 2 2h7M9 6h7a2 2 0 0 1 2 2v3m-2-2 2 2 2-2"/></svg>
+                        </span>
+                        <div class="pipe-copy">
+                            <div class="pipe-step-title">파이프라인 구축</div>
+                            <div class="pipe-step-desc">QIIME2, MAG, eggNOG</div>
+                        </div>
+                    </li>
+                    <li class="pipe-step">
+                        <span class="pipe-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v17h17M8 16v-4m5 4V6m5 10V9"/></svg>
+                        </span>
+                        <div class="pipe-copy">
+                            <div class="pipe-step-title">통계 분석</div>
+                            <div class="pipe-step-desc">R, DESeq2, varpart</div>
+                        </div>
+                    </li>
+                    <li class="pipe-step">
+                        <span class="pipe-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 4 4M6 18l4-4m4-4 4-4m-4 8 4 4M7 5h10M7 19h10"/><circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg>
+                        </span>
+                        <div class="pipe-copy">
+                            <div class="pipe-step-title">AI &amp; 딥러닝</div>
+                            <div class="pipe-step-desc">PyTorch, GNN, YOLO</div>
+                        </div>
+                    </li>
+                </ol>
             </div>
         </div>
     </div>
@@ -2288,7 +2274,7 @@
     onScroll();
 
     document.getElementById('backToTop').addEventListener('click', function() {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0 });
     });
 
     // Publication figure preview (hover, event delegation for cloned tab items)
@@ -2311,14 +2297,6 @@
             pubPreview.classList.remove('visible');
         });
     }
-
-    var reveals = document.querySelectorAll('.reveal');
-    var observer = new IntersectionObserver(function(entries) {
-        entries.forEach(function(entry) {
-            if (entry.isIntersecting) { entry.target.classList.add('visible'); }
-        });
-    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-    reveals.forEach(function(el) { observer.observe(el); });
 
     // Publication Tabs — collect from all source panels
     var masterItems = document.querySelectorAll('#panel-all .pub-item, #panel-review .pub-item');
