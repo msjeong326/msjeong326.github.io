@@ -178,7 +178,6 @@ def render_section(data: dict, language: str) -> str:
 <section class="section section--alt" id="publications">
     <div class="section-inner">
         <div class="section-header reveal">
-            <div class="section-label">{'논문 목록' if korean else 'Publications'}</div>
             <h2 class="section-title">{title}</h2>
             <p class="section-subtitle">{subtitle} {note} {checked}.</p>
         </div>
