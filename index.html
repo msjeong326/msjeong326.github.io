@@ -243,25 +243,138 @@
     }
     .hamburger span { width:20px; height:2px; background:var(--text-primary); border-radius:2px; }
 
-    /* Hero */
+    /* Profile */
     .hero {
-        margin-top:var(--nav-height);
-        padding:4rem 1.5rem 3rem;
-        background:var(--bg-primary);
+        margin-top: var(--nav-height);
+        padding: clamp(2.5rem, 5.6vw, 4.5rem) 1.5rem 0;
     }
-    .hero-inner {
-        max-width:var(--max-width); margin:0 auto;
-        display:flex; align-items:center; gap:3rem;
+    .hero-inner { max-width: 55rem; margin-inline: auto; }
+    .hero-intro {
+        display: grid; align-items: start;
+        grid-template-columns: 31% minmax(0, 1fr);
+        column-gap: clamp(2rem, 5vw, 3.5rem);
     }
     .hero-photo {
-        width: clamp(180px, 24%, 280px);
-        height: auto;
-        aspect-ratio: 4/5;
-        border-radius: 4px;
-        object-fit: cover;
-        object-position: center top;
-        border: 1px solid var(--border-color);
-        flex-shrink: 0;
+        width: 100%; height: auto; border-radius: 0.7rem;
+        outline: 1px solid rgb(17 24 39 / 6%); outline-offset: -1px;
+    }
+    .hero-text { display: grid; gap: 1.15rem; min-width: 0; }
+    .hero-heading {
+        display: flex; flex-wrap: wrap; align-items: baseline;
+        gap: 0.3rem 1rem;
+    }
+    .hero-name {
+        font-size: clamp(2.45rem, 5vw, 3.2rem);
+        line-height: 1.08; font-weight: 750; letter-spacing: -0.045em;
+    }
+    .hero-name-kr {
+        color: var(--text-tertiary); font-size: 0.96rem;
+        line-height: 1.45; font-weight: 450; letter-spacing: -0.01em;
+    }
+    .hero-bio { display: grid; gap: 1rem; }
+    .hero-title, .hero-affil {
+        font-size: 0.94rem; line-height: 1.55; color: var(--text-secondary);
+        letter-spacing: -0.01em; text-wrap: pretty;
+    }
+    .hero-title strong, .hero-affil strong {
+        color: var(--text-primary); font-weight: 650;
+    }
+    .hero-title strong { font-size: 1.06rem; }
+    .hero-title span, .hero-home-affiliation { display: block; }
+    .hero-focus {
+        font-size: clamp(1.09rem, 2vw, 1.28rem);
+        line-height: 1.45; font-weight: 500; letter-spacing: -0.025em;
+        color: var(--text-secondary); text-wrap: balance;
+    }
+    .hero-focus:lang(en) span { white-space: nowrap; }
+    .hero-focus:lang(ko) span { display: block; }
+    .hero-focus strong { color: var(--text-primary); font-weight: 650; }
+    .hero-funding-source { white-space: nowrap; }
+    .hero-home-affiliation { text-wrap: balance; }
+    .hero-meta {
+        display: grid; gap: 0.55rem;
+        border-top: 1px solid var(--border-color); padding-top: 0.8rem;
+    }
+    .hero-profiles, .hero-emails {
+        display: flex; flex-wrap: wrap; align-items: center;
+    }
+    .hero-profiles { gap: 0.25rem 1.3rem; }
+    .hero-profiles a {
+        display: inline-flex; align-items: center; gap: 0.22rem;
+        font-size: 0.88rem; font-weight: 550; color: var(--text-primary);
+        min-height: 1.7rem;
+    }
+    .hero-profiles a::after {
+        content: ""; width: 0.72em; height: 0.72em; background: currentColor;
+        opacity: 0.6;
+        clip-path: polygon(18% 0, 100% 0, 100% 82%, 87% 82%, 87% 23%, 10% 100%, 0 90%, 77% 13%, 18% 13%);
+    }
+    .hero-emails { gap: 0.45rem; }
+    .hero-emails .email-reveal, .hero-emails .email-link {
+        display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+        min-width: 0; max-width: 100%; min-height: 2rem; padding: 0.3rem 0.78rem;
+        border: 1px solid var(--border-color); border-radius: 2rem;
+        background: var(--bg-secondary); color: var(--text-secondary);
+        font: 500 0.82rem/1.35 var(--font-sans); text-decoration: none;
+        cursor: pointer; overflow-wrap: anywhere;
+        transition: color var(--transition), border-color var(--transition);
+    }
+    .hero-emails svg { width: 1.05em; height: 1.05em; flex-shrink: 0; }
+    .hero-meta a:hover, .hero-emails button:hover { color: var(--accent); border-color: currentColor; }
+    .hero :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .institution-logos {
+        display: grid; grid-template-columns: 1.5fr 2.2fr 1.85fr 2.65fr;
+        align-items: center; gap: clamp(0.5rem, 4.5vw, 3.75rem);
+        margin-top: clamp(1.75rem, 4vw, 2.65rem);
+        padding-block: clamp(1.1rem, 2.5vw, 1.65rem);
+        border-block: 1px solid var(--border-color);
+    }
+    .institution-logos > * { display: flex; align-items: center; min-width: 0; }
+    .institution-logos a { min-height: 2rem; }
+    .institution-logos img { width: 100%; height: auto; }
+    @media (max-width: 960px) {
+        .hero-intro { grid-template-columns: 32% minmax(0, 1fr); }
+        .hero-text, .hero-bio { gap: 0.8rem; }
+        .hero-name-kr { font-size: 0.9rem; }
+        .hero-title, .hero-affil { font-size: 0.88rem; }
+    }
+    @media (max-width: 740px) {
+        .hero { padding: 1.6rem 1.25rem 0; }
+        .hero-inner { max-width: 30rem; }
+        .hero-intro {
+            grid-template-columns: minmax(0, 1fr);
+            text-align: center; row-gap: 1rem;
+        }
+        .hero-photo { width: clamp(6.3rem, 34vw, 10rem); margin-inline: auto; }
+        .hero-heading, .hero-profiles, .hero-emails { justify-content: center; }
+        .hero-heading { flex-direction: column; align-items: center; }
+        .hero-name { font-size: clamp(2rem, 9vw, 2.5rem); }
+        .hero-text { gap: 0.95rem; }
+        .hero-bio { gap: 0.85rem; }
+        .hero-home-affiliation:lang(en) { max-width: 18rem; margin-inline: auto; }
+        .hero-focus { font-size: clamp(0.98rem, 4.55vw, 1.15rem); }
+        .hero-funding-source { display: block; }
+        .hero-funding-separator { display: none; }
+        .hero-profiles { column-gap: clamp(0.6rem, 3.8vw, 1.2rem); }
+        .hero-profiles a { font-size: 0.84rem; }
+        .hero-emails { gap: 0.4rem; }
+        .hero-emails .email-reveal, .hero-emails .email-link {
+            padding-inline: 0.6rem; font-size: 0.8rem; min-height: 2.2rem;
+        }
+        .institution-logos { gap: 2.35vw; margin-top: 1.55rem; }
+    }
+    @media (max-width: 460px) {
+        .hero-emails svg { display: none; }
+        .hero-profiles a::after { display: none; }
+    }
+    @media (max-width: 370px) {
+        .hero { padding-inline: 0.9rem; }
+        .hero-profiles a { font-size: 0.8rem; }
+        .hero-emails .email-reveal { font-size: 0.76rem; padding-inline: 0.45rem; }
+        .hero-name-kr { font-size: 0.83rem; }
+        .hero-title:lang(en) strong { font-size: 0.95rem; }
+        .hero-title:lang(en) span { font-size: 0.82rem; }
+        .hero-focus:lang(ko) span { display: inline; }
     }
 
     /* About card decorative images */
@@ -347,64 +460,6 @@
     @media (max-width: 768px) {
         .pub-preview { display: none; }
     }
-    .hero-text { flex:1; }
-    .hero-name {
-        font-family: var(--font-sans);
-        font-weight: 900;
-        font-size: clamp(2.6rem, 7vw, 6rem);
-        letter-spacing: -0.045em;
-        line-height: 0.96;
-        margin-bottom: 0.5rem;
-        color: var(--text-primary);
-        white-space: nowrap;
-    }
-    @media (max-width: 520px) {
-        .hero-name { white-space: normal; font-size: clamp(2rem, 9vw, 3rem); }
-    }
-    .hero-name-kr {
-        font-family: var(--font-sans);
-        font-weight: 500;
-        font-size: clamp(1rem, 1.3vw, 1.15rem);
-        color: var(--text-tertiary);
-        letter-spacing: 0;
-        margin-bottom: 1.6rem;
-    }
-    .hero-title { font-size:1.2rem; color:var(--text-secondary); margin-bottom:1rem; line-height:1.5; }
-    .hero-fellowship {
-        display:inline-flex; align-items:center; gap:0.5rem;
-        padding:0.5rem 1rem; border-radius:var(--radius-sm);
-        background:var(--accent-light); border:1px solid var(--accent);
-        font-size:0.85rem; font-weight:600; color:var(--accent);
-        margin-bottom:1rem;
-    }
-    .hero-fellowship-amount {
-        font-size:0.75rem; font-weight:500; color:var(--text-secondary);
-        margin-left:0.25rem;
-    }
-    .hero-meta {
-        display:flex; flex-wrap:wrap; align-items:center; gap:0.4rem 1rem;
-        font-size:0.85rem; color:var(--text-secondary);
-    }
-    .hero-meta a { color:var(--accent); font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:4px; }
-    .hero-meta a:hover { color:var(--accent-hover); }
-    .hero-meta a:hover .hero-link-icon { opacity:0.8; }
-    .hero-link-icon { width:22px; height:22px; vertical-align:middle; }
-    .hero-meta-sep { color:var(--border-color); }
-    .hero-highlights {
-        margin-top:1.25rem; display:grid; grid-template-columns:1fr 1fr; gap:0.6rem;
-    }
-    .hero-hl {
-        padding:0.65rem 0.85rem;
-        background:var(--bg-secondary); border:1px solid var(--border-color);
-        border-radius:var(--radius-sm);
-    }
-    .hero-hl-title {
-        font-size:0.82rem; font-weight:700; color:var(--text-primary); line-height:1.35;
-    }
-    .hero-hl-sub {
-        font-size:0.8rem; color:var(--text-tertiary); margin-top:0.1rem;
-    }
-
     /* Open-to Banner */
     .open-banner {
         background:linear-gradient(135deg, var(--accent) 0%, #1d4ed8 100%);
@@ -746,20 +801,18 @@
     .reveal.visible { opacity:1; transform:translateY(0); }
 
     /* Responsive */
-    @media (max-width:768px) {
+    @media (max-width: 1023px) {
         .gnb-menu { display:none; }
         .gnb-menu.open {
             display:flex; flex-direction:column; position:absolute;
             top:var(--nav-height); left:0; right:0;
             background:var(--bg-nav); backdrop-filter:blur(12px);
             border-bottom:1px solid var(--border-color);
-            padding:0.75rem;
+            padding:0.75rem; max-height:calc(100dvh - var(--nav-height)); overflow-y:auto;
         }
         .hamburger { display:flex; }
-        .hero-inner { flex-direction:column; text-align:center; }
-        .hero-photo { width:200px; height:auto; aspect-ratio:4/5; }
-        .hero-meta { justify-content:center; }
-        .hero-highlights { grid-template-columns:1fr 1fr; }
+    }
+    @media (max-width:768px) {
         .about-grid { grid-template-columns:1fr; }
         .card-grid { grid-template-columns:1fr; }
         .two-col { grid-template-columns:1fr; }
@@ -767,65 +820,15 @@
         .compact-grid { grid-template-columns:1fr; }
         .contact-refs { grid-template-columns:1fr; }
         .section { padding:3rem 1.25rem; }
-        .hero-name { font-size:2.4rem; }
     }
     @media (max-width:480px) {
     }
 
     /* === Anthropic-anchored (sans, oversized, restraint) === */
 
-    body, .hero-title, .hero-affil, .section-title, .section-subtitle,
+    body, .section-title, .section-subtitle,
     .about-card-title, .about-card-desc, .card-title, .card-desc,
     .pub-title a, .pub-authors, .pub-journal { font-style: normal; }
-
-    .hero { padding: 6rem 1.5rem 5rem; background: var(--bg-primary); }
-    .hero-inner { gap: 4.5rem; align-items: flex-start; }
-    .hero-text { padding-top: 0.5rem; }
-
-    .hero-title {
-        font-family: var(--font-sans);
-        font-size: clamp(1.1rem, 1.5vw, 1.3rem);
-        line-height: 1.55;
-        color: var(--text-secondary);
-        font-weight: 400;
-        margin-bottom: 1.6rem;
-        max-width: 560px;
-        letter-spacing: -0.005em;
-    }
-    .hero-title em { font-style: normal; color: var(--text-primary); font-weight: 600; }
-
-    .hero-affil {
-        font-family: var(--font-sans);
-        font-size: 0.98rem;
-        color: var(--text-secondary);
-        margin-bottom: 2rem;
-        line-height: 1.5;
-    }
-    .hero-affil em {
-        font-style: normal;
-        color: var(--text-primary);
-        font-weight: 600;
-    }
-
-    .hero-fellowship, .hero-highlights { display: none; }
-
-    .hero-meta {
-        font-family: var(--font-sans);
-        font-size: 0.92rem;
-        color: var(--text-secondary);
-        margin-bottom: 1.6rem;
-        flex-wrap: wrap; gap: 0.45rem 1rem;
-    }
-    .hero-meta a {
-        color: var(--text-primary);
-        text-decoration: none;
-        font-weight: 500;
-        border-bottom: 1px solid var(--border-color);
-        padding-bottom: 1px;
-    }
-    .hero-meta a:hover { border-bottom-color: var(--text-primary); }
-    .hero-meta a .hero-link-icon { display: none; }
-    .hero-meta-sep { color: var(--text-tertiary); }
 
     .open-banner {
         background: var(--bg-secondary);
@@ -974,9 +977,6 @@
     .gnb-menu > li > a { font-family: var(--font-sans); }
 
     @media (max-width: 768px) {
-        .hero { padding: 4rem 1.25rem 3rem; }
-        .hero-inner { flex-direction: column; gap: 2rem; }
-        .hero-photo { width: min(220px, 70vw); max-width: 220px; height: auto; aspect-ratio: 4/5; align-self: center; margin: 0 auto; }
         .pipe-steps { display: grid; grid-template-columns: 1fr; gap: 0.8rem; }
         .pipe-step { text-align: left; }
         .pipe-arrow { display: none; }
@@ -1014,15 +1014,6 @@
         }
     }
 
-    /* Institutional affiliations: preserve official artwork and clear space. */
-    .institution-logos {
-        display: flex; flex-wrap: wrap; align-items: center;
-        gap: 2.5rem; margin: 1.4rem 0 1.8rem;
-    }
-    .institution-logos a { display: inline-flex; align-items: center; padding: 0.5rem 0; }
-    .institution-logos img { display: block; height: auto; max-width: 100%; }
-    .institution-logo-ucdavis { width: 172px; }
-    .institution-logo-knu { width: 220px; }
     .isme-feature {
         margin: 0; overflow: hidden; border-radius: 8px;
         border: 1px solid var(--border-color); background: var(--bg-primary);
@@ -1036,13 +1027,8 @@
     }
     .isme-feature .isme-title { font-size: 1.1rem; font-weight: 650; line-height: 1.45; }
     @media (max-width: 768px) {
-        .institution-logos { justify-content: center; gap: 1.25rem 2rem; }
         .isme-feature figcaption { padding: 0.9rem 1rem 1rem; }
         .isme-feature .isme-title { font-size: 1rem; }
-    }
-    @media (max-width: 480px) {
-        .institution-logo-ucdavis { width: 150px; }
-        .institution-logo-knu { width: 210px; }
     }
 
     /* Full-frame academic photographs with captions outside the image. */
@@ -1063,65 +1049,6 @@
     .activity-photo-card .activity-title { font-size: 1rem; font-weight: 650; line-height: 1.5; }
     @media (max-width: 768px) {
         .activity-photo-grid { columns: 1; }
-    }
-
-    /* Center the content-width introduction independently of the logo row. */
-    .hero { padding: 4.25rem 1.5rem 3rem; }
-    .hero .hero-inner { display: block; }
-    .hero .hero-intro {
-        display: grid; grid-template-columns: 260px minmax(0, max-content);
-        column-gap: clamp(2rem, 5vw, 4rem); align-items: stretch;
-        width: fit-content; max-width: 100%; margin: 0 auto;
-    }
-    .hero-visual { display: flex; flex-direction: column; align-items: center; gap: 2rem; }
-    .hero .hero-photo {
-        display: block; width: 260px; max-width: 100%; height: auto;
-        margin: 0; aspect-ratio: 4/5;
-    }
-    .hero .hero-text {
-        min-width: 0; padding: 0; align-self: stretch;
-        display: flex; flex-direction: column; justify-content: center; gap: 1.4rem;
-    }
-    .hero .hero-name {
-        font-size: clamp(2.5rem, 5vw, 3.625rem); line-height: 1.08;
-        font-weight: 750; letter-spacing: -0.04em; margin: 0;
-        white-space: normal; overflow-wrap: normal;
-    }
-    .hero .hero-name-kr { margin: 0.45rem 0 0; font-size: 1rem; line-height: 1.5; }
-    .hero .hero-title { max-width: none; font-size: 1.02rem; line-height: 1.65; margin: 0; }
-    .hero .hero-title em { font-size: 1.13rem; font-weight: 650; }
-    .hero .hero-affil { margin: 1rem 0 0; font-size: 0.92rem; line-height: 1.65; }
-    .hero .institution-logos { flex-direction: column; gap: 1.35rem; margin: 0; padding: 0; }
-    .hero .institution-logos a { padding: 0; }
-    .hero .institution-logo-ucdavis { width: 172px; }
-    .hero .institution-logo-knu { width: 240px; }
-    .hero-home-affiliation { display: block; }
-    .hero-funding-source { white-space: nowrap; }
-    .hero .hero-meta {
-        margin: 0; font-size: 0.88rem; gap: 0.5rem 0.85rem;
-        contain: inline-size;
-    }
-    @media (max-width: 768px) {
-        .hero { padding: 3rem 1.25rem 2.5rem; }
-        .hero .hero-inner {
-            display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 1.4rem;
-            grid-template-areas: 'portrait' 'heading' 'bio' 'logos' 'meta';
-        }
-        .hero .hero-intro, .hero-visual, .hero .hero-text { display: contents; }
-        .hero .hero-photo { grid-area: portrait; width: 208px; max-width: 68vw; margin: 0 auto; }
-        .hero-heading { grid-area: heading; text-align: center; }
-        .hero-bio { grid-area: bio; text-align: center; }
-        .hero .hero-name { font-size: clamp(2.2rem, 9vw, 2.7rem); }
-        .hero .hero-name-kr { margin-top: 0.35rem; font-size: 0.95rem; }
-        .hero .hero-title { font-size: 0.98rem; line-height: 1.6; }
-        .hero .hero-title em { font-size: 1.05rem; }
-        .hero .hero-affil { font-size: 0.88rem; }
-        .hero-funding-source { display: block; }
-        .hero-funding-separator { display: none; }
-        .hero .institution-logos { grid-area: logos; flex-direction: row; justify-content: center; gap: 1.1rem 1.75rem; }
-        .hero .institution-logo-ucdavis { width: 150px; }
-        .hero .institution-logo-knu { width: 210px; }
-        .hero .hero-meta { grid-area: meta; justify-content: center; }
     }
 
     /* Compact research questions replace decorative topic cards. */
@@ -1239,22 +1166,6 @@
     }
     .pub-figure-actions a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-    /* All four original marks stay together in one responsive row. */
-    .hero .institution-logos {
-        grid-column: 1 / -1; display: flex; flex-direction: row; flex-wrap: nowrap;
-        align-items: center; justify-content: center; justify-self: center;
-        gap: clamp(0.6rem, 2.6vw, 2.25rem); width: 100%; max-width: 1050px;
-        margin: 2rem auto 0; padding: 0;
-    }
-    .hero .institution-logos > * { display: block; min-width: 0; padding: 0; }
-    .hero .institution-logos > :nth-child(1) { flex: 172 1 0; max-width: 172px; }
-    .hero .institution-logos > :nth-child(2) { flex: 240 1 0; max-width: 240px; }
-    .hero .institution-logos > :nth-child(3) { flex: 210 1 0; max-width: 210px; }
-    .hero .institution-logos > :nth-child(4) { flex: 300 1 0; max-width: 300px; }
-    .hero .institution-logos img { display: block; width: 100%; max-width: 100%; height: auto; }
-    @media (max-width: 768px) {
-        .hero .institution-logos { grid-area: logos; margin-top: 0; }
-    }
     .grant-amount { max-width: 100%; white-space: normal; }
     .grant-period { display: block; font-size: 0.75rem; font-weight: 400; line-height: 1.5; }
     .funding-conversion-note {
@@ -1262,13 +1173,6 @@
         font-size: 0.75rem; line-height: 1.6;
     }
     .funding-conversion-note a { color: inherit; text-underline-offset: 0.15em; }
-    /* Keep the portrait and biography on the same desktop baseline. */
-    .hero .hero-intro { grid-template-columns: 300px minmax(0, max-content); }
-    .hero-visual { position: relative; align-self: stretch; min-height: 360px; }
-    .hero .hero-photo {
-        position: absolute; inset: 0; width: 100%; max-width: 100%; height: 100%;
-        min-height: 0; aspect-ratio: auto; object-fit: cover; object-position: center 38%;
-    }
     /* Research is shown with original figures, citations and full-image previews. */
     .research-focus-row {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
@@ -1293,9 +1197,6 @@
     .research-figure-links { display: flex; flex-wrap: wrap; gap: 0.3rem 0.8rem; margin-top: 0.25rem; }
     .research-figure-links a { color: inherit; text-underline-offset: 0.2em; }
     @media (max-width: 768px) {
-        .hero .hero-inner { grid-template-columns: minmax(0, 1fr); }
-        .hero-visual { position: static; min-height: 0; }
-        .hero .hero-photo { position: static; inset: auto; width: 208px; height: auto; aspect-ratio: 4 / 5; }
         .research-focus-row { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding: 1.5rem 0; }
         .research-focus-figure > a { min-height: 0; }
         .research-focus-figure img { max-height: 320px; }
@@ -1321,25 +1222,14 @@
     }
     .email-link:hover { color: var(--text-primary); text-decoration-color: currentColor; }
     .email-list { display: flex; flex-direction: column; align-items: flex-start; gap: 0.2rem; min-width: 0; max-width: 100%; }
-    .hero-meta .email-list { flex-basis: 100%; }
-    .hero-meta .email-link { display: block; max-width: 100%; padding: 0; border: 0; font-size: 0.84rem; font-weight: 400; line-height: 1.65; color: var(--text-secondary); text-decoration: underline; text-decoration-color: var(--border-color); }
     .contact-card > div:last-child { min-width: 0; }
     .contact-value .email-link { font-weight: 400; }
     .footer-links { flex-wrap: wrap; align-items: flex-start; }
     @media (max-width: 768px) {
-        .hero-meta .email-list, .footer-links .email-list { align-items: center; }
+        .footer-links .email-list { align-items: center; }
         .footer-links .email-list { flex-basis: 100%; }
     }
 
-    /* Keep the accepted hero pills; use lighter disclosures in the contact area. */
-    .hero-meta .email-reveal {
-        display: inline-flex; align-items: center; gap: 0.35rem;
-        padding: 0.18rem 0.55rem; border: 1px solid var(--border-color);
-        border-radius: 100px; background: transparent; color: var(--text-secondary);
-        font-size: inherit; font-family: var(--font-sans); cursor: pointer;
-        transition: border-color var(--transition), color var(--transition);
-    }
-    .hero-meta .email-reveal:hover { border-color: var(--accent); color: var(--accent); }
     .email-disclosure {
         display: flex; align-items: center; justify-content: space-between; gap: 1rem;
         width: 100%; padding: 0.35rem 0; min-height: 2.1rem;
@@ -1402,36 +1292,51 @@
 </nav>
 
 <!-- Hero -->
-<section class="hero">
-<div class="hero-inner"><div class="hero-intro"><div class="hero-visual"><img alt="Minsoo Jeong" class="hero-photo" src="profile.jpg"/></div>
-<div class="hero-text"><div class="hero-heading"><h1 class="hero-name">Minsoo Jeong</h1><div class="hero-name-kr">정민수 (Minsoo Jung), Ph.D.</div></div><div class="hero-bio"><p class="hero-title"><em>Postdoctoral Researcher · UC Davis</em><br/>Department of Plant Sciences · Melotto Lab.<br/>Investigating links between environmental microbiomes and crop health through plant–microbe experiments and multi-omics analysis.</p><p class="hero-affil"><em>Sejong Science Fellow</em><span class="hero-funding-source"><span class="hero-funding-separator"> · </span>NRF (2026–2031)</span><span class="hero-home-affiliation">Postdoctoral Researcher, Kyungpook National University</span></p></div>
-<div class="hero-meta">
-<a href="https://scholar.google.co.kr/citations?user=SuUD0hYAAAAJ" rel="noopener" target="_blank" title="Google Scholar"><img alt="Google Scholar" class="hero-link-icon" src="https://cdn.simpleicons.org/googlescholar"/> Scholar</a>
-<span class="hero-meta-sep">·</span>
-<a href="https://orcid.org/0000-0002-5647-0402" rel="noopener" target="_blank" title="ORCID"><img alt="ORCID" class="hero-link-icon" src="https://cdn.simpleicons.org/orcid"/> ORCID</a>
-<span class="hero-meta-sep">·</span>
-<a href="https://github.com/msjeong326" rel="noopener" target="_blank" title="GitHub"><img alt="GitHub" class="hero-link-icon" src="https://cdn.simpleicons.org/github"/> GitHub</a>
-<span class="hero-meta-sep">·</span>
-<a href="https://www.linkedin.com/in/minsoojeong" rel="noopener" target="_blank" title="LinkedIn"><img alt="LinkedIn" class="hero-link-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg"/> LinkedIn</a>
-<div style="flex-basis:100%;height:0"></div>
-<button type="button" class="email-reveal" data-u="msjung" data-d="ucdavis.edu" onclick="revealEmail(this)" aria-label="Show UC Davis email address">UC Davis email</button> <button type="button" class="email-reveal" data-u="msjeong326" data-d="gmail.com" onclick="revealEmail(this)" aria-label="Show Gmail email address">Gmail</button> <button type="button" class="email-reveal" data-u="minsoo0326" data-d="knu.ac.kr" onclick="revealEmail(this)" aria-label="Show KNU email address">KNU email</button>
-</div>
-
-</div>
-</div>
-<div class="institution-logos" aria-label="Institutional affiliations and research centers">
-<a aria-label="University of California, Davis" href="https://www.ucdavis.edu/" rel="noopener" target="_blank">
-<img alt="University of California, Davis" class="institution-logo-ucdavis" height="41" src="logos/uc-davis-wordmark.gif" width="238"/>
-</a>
-<a aria-label="Kyungpook National University" href="https://www.knu.ac.kr/" rel="noopener" target="_blank">
-<img alt="Kyungpook National University" class="institution-logo-knu" height="82" src="logos/kyungpook-national-university.jpg" width="714"/>
-</a>
-    <span class="research-logo-mark"><img class="research-logo-ngs" src="logos/ngs-center.png" width="558" height="133" alt="NGS Center (Next-Generation Sequencing Research Center)" decoding="async"></span>
-    <span class="research-logo-mark"><img class="research-logo-quality" src="logos/knu-agricultural-product-quality-safety.png" width="740" height="157" alt="Institute for Agricultural Product Quality and Safety Assessment, Kyungpook National University" decoding="async"></span>
-</div>
-</div>
+<section class="hero" aria-labelledby="profile-name">
+    <div class="hero-inner">
+        <div class="hero-intro">
+            <div class="hero-visual">
+                <img alt="Minsoo Jeong" class="hero-photo" height="771" src="profile.jpg" width="600"/>
+            </div>
+            <div class="hero-text">
+                <div class="hero-heading">
+                    <h1 id="profile-name" class="hero-name">Minsoo Jeong</h1>
+                    <p class="hero-name-kr">정민수 (Minsoo Jung), Ph.D.</p>
+                </div>
+                <div class="hero-bio">
+                    <p class="hero-focus">Investigating links between <strong>environmental microbiomes and <span>crop health</span></strong> through <span>plant–microbe</span> experiments and multi-omics analysis.</p>
+                    <p class="hero-title">
+                        <strong>Postdoctoral Researcher · UC Davis</strong>
+                        <span>Department of Plant Sciences · Melotto Lab.</span>
+                    </p>
+                    <p class="hero-affil">
+                        <strong>Sejong Science Fellow</strong><span class="hero-funding-source"><span class="hero-funding-separator"> · </span>NRF (2026–2031)</span>
+                        <span class="hero-home-affiliation">Postdoctoral Researcher, Kyungpook National University</span>
+                    </p>
+                </div>
+                <div class="hero-meta">
+                    <div class="hero-profiles" role="group" aria-label="Research profiles">
+                        <a href="https://scholar.google.co.kr/citations?user=SuUD0hYAAAAJ" rel="noopener" target="_blank" title="Google Scholar">Scholar</a>
+                        <a href="https://orcid.org/0000-0002-5647-0402" rel="noopener" target="_blank" title="ORCID">ORCID</a>
+                        <a href="https://github.com/msjeong326" rel="noopener" target="_blank" title="GitHub">GitHub</a>
+                        <a href="https://www.linkedin.com/in/minsoojeong" rel="noopener" target="_blank" title="LinkedIn">LinkedIn</a>
+                    </div>
+                    <div class="hero-emails" role="group" aria-label="Email addresses">
+                        <button aria-label="Show UC Davis email address" class="email-reveal" data-d="ucdavis.edu" data-u="msjung" onclick="revealEmail(this)" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 6 8.5 6.5L20.5 6"/></svg> UC Davis email</button>
+                        <button aria-label="Show Gmail email address" class="email-reveal" data-d="gmail.com" data-u="msjeong326" onclick="revealEmail(this)" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 6 8.5 6.5L20.5 6"/></svg> Gmail</button>
+                        <button aria-label="Show KNU email address" class="email-reveal" data-d="knu.ac.kr" data-u="minsoo0326" onclick="revealEmail(this)" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 6 8.5 6.5L20.5 6"/></svg> KNU email</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="institution-logos" role="group" aria-label="Institutional affiliations and research centers">
+            <a aria-label="University of California, Davis" href="https://www.ucdavis.edu/" rel="noopener" target="_blank"><img alt="University of California, Davis" class="institution-logo-ucdavis" height="41" src="logos/uc-davis-wordmark.gif" width="238"/></a>
+            <a aria-label="Kyungpook National University" href="https://www.knu.ac.kr/" rel="noopener" target="_blank"><img alt="Kyungpook National University" class="institution-logo-knu" height="82" src="logos/kyungpook-national-university.jpg" width="714"/></a>
+            <span class="research-logo-mark"><img alt="NGS Center (Next-Generation Sequencing Research Center)" class="research-logo-ngs" decoding="async" height="133" src="logos/ngs-center.png" width="558"/></span>
+            <span class="research-logo-mark"><img alt="Institute for Agricultural Product Quality and Safety Assessment, Kyungpook National University" class="research-logo-quality" decoding="async" height="157" src="logos/knu-agricultural-product-quality-safety.png" width="740"/></span>
+        </div>
+    </div>
 </section>
-
 
 <!-- About -->
 <section class="section" id="about">
