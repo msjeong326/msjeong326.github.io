@@ -76,8 +76,8 @@
             "sameAs": [
                 "https://scholar.google.co.kr/citations?user=SuUD0hYAAAAJ",
                 "https://orcid.org/0000-0002-5647-0402",
-                "https://github.com/msjeong326",
-                "https://www.linkedin.com/in/minsoojeong"
+                "https://www.linkedin.com/in/minsoojeong",
+                "https://github.com/msjeong326"
             ],
             "affiliation": [
                 {
@@ -400,8 +400,8 @@
         display: inline-block;
         margin-top: 0.4rem;
         padding: 0.2rem 0.6rem;
-        background: var(--accent);
-        color: #fff;
+        background: #fff7e5;
+        color: #92400e;
         font-family: var(--font-sans);
         font-size: 0.72rem;
         font-weight: 700;
@@ -649,7 +649,12 @@
         letter-spacing:0.04em; padding:0.12rem 0.45rem; border-radius:100px;
         display:inline-block; margin-right:0.4rem;
     }
-    .conf-type-badge--oral { background:var(--tag-bg); color:var(--tag-text); }
+    #highlights, #awards { --oral-red: #b91c1c; }
+    .conf-type-badge--oral { background: #fef2f2; color: var(--oral-red); }
+    .oral-label { color: var(--oral-red); }
+    span.oral-label { white-space: nowrap; }
+    .conf-featured .list-item-detail { color: var(--oral-red); font-weight: 650; text-wrap: balance; }
+    .conf-featured .conf-type-badge--oral { box-shadow: inset 0 0 0 1px #f3adad; }
     .conf-type-badge--poster { background:var(--tag-bg-alt); color:var(--tag-text-alt); }
     .conf-award-badge {
         font-size:0.75rem; font-weight:700; padding:0.08rem 0.35rem;
@@ -992,9 +997,16 @@
 
     /* Full-frame academic photographs with captions outside the image. */
     .activity-photo-card a { display: block; }
-    .activity-photo-grid { columns: 2; column-gap: 1rem; }
+    /* Row order matches mobile reading order and the gallery controls. */
+    .activity-photo-grid {
+        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem; align-items: start;
+    }
+    @media (min-width: 960px) {
+        .conference-extra .activity-photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
     .activity-photo-card {
-        break-inside: avoid; margin: 0 0 1rem; border-radius: 8px;
+        margin: 0; border-radius: 8px;
         overflow: hidden; border: 1px solid var(--border-color);
         background: var(--bg-primary);
     }
@@ -1006,7 +1018,7 @@
     }
     .activity-photo-card .activity-title { font-size: 1rem; font-weight: 650; line-height: 1.5; }
     @media (max-width: 768px) {
-        .activity-photo-grid { columns: 1; }
+        .activity-photo-grid { grid-template-columns: minmax(0, 1fr); }
     }
 
     /* Compact research questions replace decorative topic cards. */
@@ -1165,7 +1177,7 @@
     .conference-extra[open] summary { margin-bottom: 1.25rem; }
 
     /* Full-width featured ISME presentation. */
-    .activity-photo-card--featured { column-span:all; width:100%; margin-bottom:1.5rem; }
+    .activity-photo-card--featured { grid-column: 1 / -1; width: 100%; }
     .activity-photo-card--featured figcaption { padding:1.1rem 1.25rem 1.25rem; }
     .activity-photo-card--featured .activity-title { font-size:1.15rem; }
     @media (max-width:480px) {
@@ -1289,8 +1301,8 @@
                     <div class="hero-profiles" role="group" aria-label="연구자 프로필">
                         <a href="https://scholar.google.co.kr/citations?user=SuUD0hYAAAAJ" rel="noopener" target="_blank" title="Google Scholar">Scholar</a>
                         <a href="https://orcid.org/0000-0002-5647-0402" rel="noopener" target="_blank" title="ORCID">ORCID</a>
-                        <a href="https://github.com/msjeong326" rel="noopener" target="_blank" title="GitHub">GitHub</a>
                         <a href="https://www.linkedin.com/in/minsoojeong" rel="noopener" target="_blank" title="LinkedIn">LinkedIn</a>
+                        <a href="https://github.com/msjeong326" rel="noopener" target="_blank" title="GitHub">GitHub</a>
                     </div>
                     <div class="hero-emails" role="group" aria-label="이메일 주소">
                         <button aria-label="UC Davis 이메일 주소 보기" class="email-reveal" data-d="ucdavis.edu" data-u="msjung" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 6 8.5 6.5L20.5 6"/></svg> UC Davis 이메일</button>
@@ -1807,22 +1819,40 @@
     <div class="section-inner">
         <div class="section-header reveal">
             <h2 class="section-title">학회 활동</h2>
-            <p class="section-subtitle">뉴질랜드·미국·국내에서의 구두·포스터 발표와 연구 세미나.</p>
+            <p class="section-subtitle">뉴질랜드·미국·국내에서의 <span style="white-space:nowrap">구두·포스터</span> 발표와 연구 세미나.</p>
         </div>
         <div class="gallery reveal">
             <div class="gallery-tools">
                 <p class="zoom-hint"><span>사진을 클릭하면 크게 볼 수 있습니다.</span><span>사진을 누르면 크게 볼 수 있습니다.</span></p>
                 <a class="section-jump" href="#conferences">발표 목록 <span aria-hidden="true">↓</span></a>
             </div>
-            <div class="activity-photo-grid" data-conference-group="international">
+            <div class="activity-photo-grid" data-conference-group="selected">
                 <figure class="activity-photo-card activity-photo-card--featured" id="isme20-photo">
                     <a href="../photos/isme20-2026-auckland-talk.png" target="_blank" rel="noopener" aria-label="ISME20 발표 사진 확대">
                         <img src="../photos/isme20-2026-auckland-talk.png" width="1440" height="810" loading="lazy" decoding="async" alt="뉴질랜드 오클랜드 ISME20에서 구두발표하는 정민수">
                     </a>
                     <figcaption>
-                        <div class="activity-kicker">ISME20 · 뉴질랜드 오클랜드 · 2026년 8월</div>
-                        <div class="activity-title">제20회 국제미생물생태학회(ISME20) 구두발표</div>
+                        <div class="activity-kicker">ISME20 · 뉴질랜드 오클랜드 · 2026년&nbsp;8월</div>
+                        <div class="activity-title oral-label">제20회 국제미생물생태학회(ISME20) 구두발표</div>
                     </figcaption>
+                </figure>
+                <figure class="activity-photo-card" data-conference-photo="asm-2023-stage">
+                    <a href="../photos/asm-2023-stage.jpg" target="_blank" rel="noopener" aria-label="ASM Microbe 2023 oral presentation">
+                        <img src="../photos/asm-2023-stage.jpg" width="1400" height="788" loading="lazy" decoding="async" alt="ASM Microbe 2023 oral presentation">
+                    </a>
+                    <figcaption><div class="activity-kicker">ASM Microbe 2023 · 미국 휴스턴</div><div class="activity-title">미국미생물학회 <span class="oral-label">구두발표</span></div></figcaption>
+                </figure>
+                <figure class="activity-photo-card" data-conference-photo="kmb-2024-grand">
+                    <a href="../photos/kmb-2024-grand.jpg" target="_blank" rel="noopener" aria-label="KMB 2024 Grand Prize">
+                        <img src="../photos/kmb-2024-grand.jpg" width="1400" height="933" loading="lazy" decoding="async" alt="KMB 2024 Grand Prize">
+                    </a>
+                    <figcaption><div class="activity-kicker">KMB 국제학술대회 · 부산 벡스코 · 2024년 6월</div><div class="activity-title">한국미생물·생명공학회 <span class="oral-label">구두발표</span></div><span class="gallery-badge">대상</span></figcaption>
+                </figure>
+                <figure class="activity-photo-card" data-conference-photo="ksabc-2021">
+                    <a href="../photos/ksabc-2021.jpg" target="_blank" rel="noopener" aria-label="KSABC 2021">
+                        <img src="../photos/ksabc-2021.jpg" width="570" height="800" loading="lazy" decoding="async" alt="KSABC 2021">
+                    </a>
+                    <figcaption><div class="activity-kicker">KSABC 국제심포지엄 · 2021년 8월</div><div class="activity-title">한국응용생명화학회 <span class="oral-label">구두발표</span></div><span class="gallery-badge">우수상</span></figcaption>
                 </figure>
                 <figure class="activity-photo-card" data-added-photo="2">
                     <a href="../photos/asm-microbe-2025-los-angeles-poster.png" target="_blank" rel="noopener" aria-label="식물–미생물 상호작용 연구 포스터 발표">
@@ -1842,46 +1872,28 @@
                     </a>
                     <figcaption><div class="activity-kicker">ASM Microbe 2023 · Houston</div><div class="activity-title">미국미생물학회 포스터 발표</div></figcaption>
                 </figure>
-                <figure class="activity-photo-card" data-conference-photo="asm-2023-stage">
-                    <a href="../photos/asm-2023-stage.jpg" target="_blank" rel="noopener" aria-label="ASM Microbe 2023 oral presentation">
-                        <img src="../photos/asm-2023-stage.jpg" width="1400" height="788" loading="lazy" decoding="async" alt="ASM Microbe 2023 oral presentation">
-                    </a>
-                    <figcaption><div class="activity-kicker">ASM Microbe 2023</div><div class="activity-title">미국미생물학회 구두발표</div></figcaption>
-                </figure>
             </div>
             <details class="conference-extra">
-                <summary>추가 학회·세미나 사진 (5)</summary>
+                <summary>추가 학회·세미나 사진 (3)</summary>
                 <div class="activity-photo-grid" data-conference-group="additional">
-                <figure class="activity-photo-card" data-added-photo="5">
-                    <a href="../photos/kmb-yeongnam-2026-poster-award.png" target="_blank" rel="noopener" aria-label="우수포스터발표상 수상">
-                        <img src="../photos/kmb-yeongnam-2026-poster-award.png" width="1440" height="1080" loading="lazy" decoding="async" alt="우수포스터발표상 수상">
-                    </a>
-                    <figcaption><div class="activity-kicker">한국미생물·생명공학회 영남지부 학술대회 · 2026</div><div class="activity-title">우수포스터발표상 수상</div></figcaption>
-                </figure>
-                <figure class="activity-photo-card" data-added-photo="4">
-                    <a href="../photos/kseh-2025-gwangju-talk.png" target="_blank" rel="noopener" aria-label="한국환경보건학회 추계학술대회 구두발표">
-                        <img src="../photos/kseh-2025-gwangju-talk.png" width="1440" height="1080" loading="lazy" decoding="async" alt="한국환경보건학회 추계학술대회 구두발표">
-                    </a>
-                    <figcaption><div class="activity-kicker">2025년 11월 · 광주</div><div class="activity-title">한국환경보건학회 추계학술대회 구두발표</div></figcaption>
-                </figure>
-                <figure class="activity-photo-card" data-conference-photo="kmb-2024-grand">
-                    <a href="../photos/kmb-2024-grand.jpg" target="_blank" rel="noopener" aria-label="KMB 2024 Grand Prize">
-                        <img src="../photos/kmb-2024-grand.jpg" width="1400" height="933" loading="lazy" decoding="async" alt="KMB 2024 Grand Prize">
-                    </a>
-                    <figcaption><div class="activity-kicker">KMB International Conference · BEXCO Busan · June 2024</div><div class="activity-title">한국미생물·생명공학회 구두발표 대상</div><span class="gallery-badge">대상 수상</span></figcaption>
-                </figure>
-                <figure class="activity-photo-card" data-conference-photo="ksabc-2021">
-                    <a href="../photos/ksabc-2021.jpg" target="_blank" rel="noopener" aria-label="KSABC 2021">
-                        <img src="../photos/ksabc-2021.jpg" width="570" height="800" loading="lazy" decoding="async" alt="KSABC 2021">
-                    </a>
-                    <figcaption><div class="activity-kicker">KSABC International · 2021</div><div class="activity-title">한국응용생명화학회 우수 발표</div></figcaption>
-                </figure>
-                <figure class="activity-photo-card" data-added-photo="1">
-                    <a href="../photos/research-seminar-cucumber.png" target="_blank" rel="noopener" aria-label="오이와 흰가루병 연구 세미나">
-                        <img src="../photos/research-seminar-cucumber.png" width="1440" height="1080" loading="lazy" decoding="async" alt="오이와 흰가루병 연구 세미나">
-                    </a>
-                    <figcaption><div class="activity-kicker">연구 세미나</div><div class="activity-title">오이와 흰가루병 연구 세미나</div></figcaption>
-                </figure>
+                    <figure class="activity-photo-card" data-added-photo="4">
+                        <a href="../photos/kseh-2025-gwangju-talk.png" target="_blank" rel="noopener" aria-label="한국환경보건학회 추계학술대회 구두발표">
+                            <img src="../photos/kseh-2025-gwangju-talk.png" width="1440" height="1080" loading="lazy" decoding="async" alt="한국환경보건학회 추계학술대회 구두발표">
+                        </a>
+                        <figcaption><div class="activity-kicker">2025년 11월 · 광주</div><div class="activity-title">한국환경보건학회 추계학술대회 <span class="oral-label">구두발표</span></div></figcaption>
+                    </figure>
+                    <figure class="activity-photo-card" data-added-photo="5">
+                        <a href="../photos/kmb-yeongnam-2026-poster-award.png" target="_blank" rel="noopener" aria-label="우수포스터발표상 수상">
+                            <img src="../photos/kmb-yeongnam-2026-poster-award.png" width="1440" height="1080" loading="lazy" decoding="async" alt="우수포스터발표상 수상">
+                        </a>
+                        <figcaption><div class="activity-kicker">한국미생물·생명공학회 영남지부 학술대회 · 2026</div><div class="activity-title">우수포스터발표상 수상</div></figcaption>
+                    </figure>
+                    <figure class="activity-photo-card" data-added-photo="1">
+                        <a href="../photos/research-seminar-cucumber.png" target="_blank" rel="noopener" aria-label="오이와 흰가루병 연구 세미나">
+                            <img src="../photos/research-seminar-cucumber.png" width="1440" height="1080" loading="lazy" decoding="async" alt="오이와 흰가루병 연구 세미나">
+                        </a>
+                        <figcaption><div class="activity-kicker">연구 세미나</div><div class="activity-title">오이와 흰가루병 연구 세미나</div></figcaption>
+                    </figure>
                 </div>
             </details>
         </div>
@@ -1899,11 +1911,11 @@
                 <div class="col-title">수상 (대표 실적)</div>
                 <div class="list-items"><div class="list-item"><div class="list-item-title">우수포스터발표상</div><div class="list-item-detail">한국미생물·생명공학회 영남지부 학술대회, 2026</div></div>
                     <div class="list-item">
-                        <div class="list-item-title">구두발표 대상</div>
+                        <div class="list-item-title"><span class="oral-label">구두발표</span> 대상</div>
                         <div class="list-item-detail">한국미생물&middot;생명공학회 (KMB) 국제학술대회, 2024년 6월</div>
                     </div>
                     <div class="list-item">
-                        <div class="list-item-title">구두발표 장려상 🥉</div>
+                        <div class="list-item-title"><span class="oral-label">구두발표</span> 장려상 🥉</div>
                         <div class="list-item-detail">BK21 연구성과 심포지엄, 2024년 1월</div>
                     </div>
                     <div class="list-item">
@@ -1911,7 +1923,7 @@
                         <div class="list-item-detail">한국응용생명화학회 (KSABC) 국제학술대회, 2022년 6월</div>
                     </div>
                     <div class="list-item">
-                        <div class="list-item-title">우수 구두발표상 🥈</div>
+                        <div class="list-item-title">우수 <span class="oral-label">구두발표상</span> 🥈</div>
                         <div class="list-item-detail">한국응용생명화학회/한국미생물&middot;생명공학회 국제심포지엄, 2021년 8월</div>
                     </div>
                 </div>
@@ -1919,20 +1931,26 @@
             <div id="conferences" tabindex="-1">
                 <div class="col-title">학회 발표 (대표 실적)</div>
                 <div class="list-items" id="conferenceList">
-                    <div class="list-item">
-                        <div class="list-item-detail"><span class="conf-type-badge conf-type-badge--poster">포스터</span> 미국미생물학회 (ASM Microbe) 2025, Los Angeles, USA</div>
-                    </div>
-                    <div class="list-item"><div class="list-item-detail"><span class="conf-type-badge conf-type-badge--oral">구두</span> ISME20 · 뉴질랜드 오클랜드 · 2026년 8월</div></div>
+                    <div class="list-item conf-featured"><div class="list-item-detail"><span class="conf-type-badge conf-type-badge--oral">구두</span> ISME20 · 뉴질랜드 오클랜드 · 2026년&nbsp;8월</div></div>
                     <div class="list-item">
                         <div class="list-item-detail"><span class="conf-type-badge conf-type-badge--oral">구두</span> 미국미생물학회 (ASM Microbe) 2023, Houston, USA</div>
                     </div>
-                    <div class="list-item"><div class="list-item-detail"><span class="conf-type-badge conf-type-badge--oral">심포지엄 강연</span> KSABC 국제심포지엄 · 제주 · 2026년 6월</div></div>
-                    <div class="list-item"><div class="list-item-detail"><span class="conf-type-badge conf-type-badge--oral">구두</span> 한국환경보건학회 · 광주 · 2025년 11월</div></div>
                     <div class="list-item">
                         <div class="list-item-detail"><span class="conf-type-badge conf-type-badge--oral">구두</span> 한국미생물&middot;생명공학회 국제학술대회 2024 <span class="conf-award-badge">대상</span></div>
                     </div>
                     <div class="list-item">
                         <div class="list-item-detail"><span class="conf-type-badge conf-type-badge--oral">구두</span> 한국미생물&middot;생명공학회 국제심포지엄 2021 <span class="conf-award-badge">우수상 🥈</span></div>
+                    </div>
+                    <div class="list-item">
+                        <div class="list-item-detail"><span class="conf-type-badge conf-type-badge--poster">포스터</span> 미국미생물학회 (ASM Microbe) 2025, Los Angeles, USA</div>
+                    </div>
+                    <div class="list-item"><div class="list-item-detail"><span class="conf-type-badge conf-type-badge--oral">심포지엄 강연</span> KSABC 국제심포지엄 · 제주 · 2026년 6월</div></div>
+                    <div class="list-item"><div class="list-item-detail"><span class="conf-type-badge conf-type-badge--oral">구두</span> 한국환경보건학회 · 광주 · 2025년 11월</div></div>
+                    <div class="list-item conf-hidden">
+                        <div class="list-item-detail"><span class="conf-type-badge conf-type-badge--oral">구두</span> BK21 연구성과 심포지엄, 2024년 1월 <span class="conf-award-badge">장려상 🥉</span></div>
+                    </div>
+                    <div class="list-item conf-hidden">
+                        <div class="list-item-detail"><span class="conf-type-badge conf-type-badge--poster">포스터</span> 한국응용생명화학회 국제학술대회 2022 <span class="conf-award-badge">우수상 🥈</span></div>
                     </div>
                     <div class="list-item conf-hidden">
                         <div class="list-item-detail"><span class="conf-type-badge conf-type-badge--poster">포스터</span> 한국미생물&middot;생명공학회 국제학술대회 2025</div>
@@ -1944,13 +1962,7 @@
                         <div class="list-item-detail"><span class="conf-type-badge conf-type-badge--poster">포스터</span> 한국응용생명화학회 국제학술대회 2024</div>
                     </div>
                     <div class="list-item conf-hidden">
-                        <div class="list-item-detail"><span class="conf-type-badge conf-type-badge--poster">포스터</span> 한국응용생명화학회 국제학술대회 2022 <span class="conf-award-badge">우수상 🥈</span></div>
-                    </div>
-                    <div class="list-item conf-hidden">
                         <div class="list-item-detail"><span class="conf-type-badge conf-type-badge--poster">포스터</span> 한국미생물생태학회 2022</div>
-                    </div>
-                    <div class="list-item conf-hidden">
-                        <div class="list-item-detail"><span class="conf-type-badge conf-type-badge--oral">구두</span> BK21 연구성과 심포지엄, 2024년 1월 <span class="conf-award-badge">장려상 🥉</span></div>
                     </div>
                 </div>
                 <button class="conf-show-more" id="confShowMore" type="button" aria-expanded="false" aria-controls="conferenceList">더보기 ▼</button>
@@ -2178,8 +2190,8 @@
                             <div class="contact-value">
                                 <a href="https://scholar.google.co.kr/citations?user=SuUD0hYAAAAJ" target="_blank" rel="noopener" style="margin-right:1rem;">Google Scholar</a>
                                 <a href="https://orcid.org/0000-0002-5647-0402" target="_blank" rel="noopener" style="margin-right:1rem;">ORCID</a>
-                                <a href="https://github.com/msjeong326" target="_blank" rel="noopener" style="margin-right:1rem;">GitHub</a>
-                                <a href="https://www.linkedin.com/in/minsoojeong" target="_blank" rel="noopener">LinkedIn</a>
+                                <a href="https://www.linkedin.com/in/minsoojeong" target="_blank" rel="noopener" style="margin-right:1rem;">LinkedIn</a>
+                                <a href="https://github.com/msjeong326" target="_blank" rel="noopener">GitHub</a>
                             </div>
                         </div>
                     </div>
