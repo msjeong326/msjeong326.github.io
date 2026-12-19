@@ -1,0 +1,121 @@
+/* A single zoom symbol for hints, images and local article figures. */
+:root {
+    --zoom-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round'%3E%3Ccircle cx='10.25' cy='10.25' r='7.25'/%3E%3Cpath d='M15.6 15.6L21 21M7.25 10.25h6M10.25 7.25v6'/%3E%3C/svg%3E");
+}
+.gallery-tools, .research-focus-heading {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem 1.15rem;
+}
+.gallery-tools { margin-bottom: 0.8rem; }
+#highlights .section-header, #highlights .section-subtitle { margin-bottom: 1.35rem; }
+.zoom-hint {
+    margin: 0 auto 0 0; display: flex; align-items: center; gap: 0.32rem;
+    color: var(--text-secondary); font-size: 0.78rem; line-height: 1.55;
+}
+.zoom-hint span:last-child { display: none; }
+@media (pointer: coarse) {
+    .zoom-hint span:first-child { display: none; }
+    .zoom-hint span:last-child { display: inline; }
+}
+.zoom-hint::before, .pub-figure-link[data-image-viewer]::before {
+    content: ""; width: 1.2em; height: 1.2em; flex: none;
+    background: var(--accent);
+    -webkit-mask: var(--zoom-symbol) center/contain no-repeat;
+    mask: var(--zoom-symbol) center/contain no-repeat;
+}
+.pub-figure-link[data-image-viewer] { gap: 0.24rem; }
+.pub-figure-link[data-image-viewer]::before { width: 1.08em; height: 1.08em; }
+@media (max-width: 768px) {
+    .research-focus-heading .zoom-hint { order: 1; width: 100%; }
+    .research-focus-heading { gap: 0.45rem 0.65rem; }
+    .research-focus-heading h3 { flex: 1; }
+    .gallery-tools { gap: 0.35rem 0.5rem; }
+    .zoom-hint { font-size: 0.76rem; }
+}
+.hero-visual, .activity-photo-card > a, .research-focus-figure > a {
+    position: relative; display: block; cursor: zoom-in; color: #18375c;
+    --mark-size: 32px;
+}
+.hero-visual { border-radius: 0.7rem; }
+.research-focus-figure > a { display: flex; }
+:is(.hero-visual, .activity-photo-card > a, .research-focus-figure > a)::before,
+:is(.hero-visual, .activity-photo-card > a, .research-focus-figure > a)::after {
+    content: ""; position: absolute; right: 10px; bottom: 10px;
+    width: var(--mark-size); height: var(--mark-size); pointer-events: none;
+}
+:is(.hero-visual, .activity-photo-card > a, .research-focus-figure > a)::before {
+    border: 1px solid rgb(21 41 72 / 12%); border-radius: 50%;
+    background: rgb(255 255 255 / 93%); box-shadow: 0 1px 4px rgb(0 0 0 / 10%);
+}
+:is(.hero-visual, .activity-photo-card > a, .research-focus-figure > a)::after {
+    background: currentColor;
+    -webkit-mask: var(--zoom-symbol) center/56% no-repeat;
+    mask: var(--zoom-symbol) center/56% no-repeat;
+}
+:is(.hero-visual, .activity-photo-card > a, .research-focus-figure > a):is(:hover, :focus-visible) {
+    color: var(--accent);
+}
+:is(.hero-visual, .activity-photo-card > a, .research-focus-figure > a):is(:hover, :focus-visible)::before {
+    border-color: currentColor; background: white;
+}
+.activity-photo-card > a:focus-visible { outline-offset: -4px; }
+/* Keep the affordance outside the scientific artwork. */
+.research-focus-figure > a::before, .research-focus-figure > a::after {
+    bottom: auto; top: calc(100% + 0.35rem); right: 0; pointer-events: auto; z-index: 1;
+}
+.research-focus-figure > a::before { box-shadow: none; }
+.research-focus-figure figcaption { padding-right: 42px; min-height: 27px; }
+@media (max-width: 740px) {
+    .hero-visual { width: clamp(6.3rem, 34vw, 10rem); margin-inline: auto; --mark-size: 26px; }
+    .hero-visual::before, .hero-visual::after { right: 6px; bottom: 6px; }
+    .activity-photo-card > a { --mark-size: 29px; }
+}
+.pub-preview { max-height: 65vh; overflow: hidden; }
+.pub-preview-img { max-height: min(280px, 42vh); }
+.pub-preview-cap {
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3;
+    overflow: hidden; overflow-wrap: anywhere; font-family: var(--font-sans);
+}
+.image-viewer {
+    padding: max(1rem, env(safe-area-inset-top)) 1em max(0.6rem, env(safe-area-inset-bottom));
+    grid-template-rows: minmax(0, 1fr);
+}
+.image-viewer-close { z-index: 1; }
+.image-viewer.viewing-figure { padding-top: max(60px, env(safe-area-inset-top)); }
+.image-viewer::backdrop { background: rgba(9, 15, 26, 0.98); }
+.image-viewer-figure { grid-template-rows: minmax(0, 1fr) auto auto; gap: 0.6rem; }
+.image-viewer-stage { touch-action: pan-y pinch-zoom; }
+.image-viewer-caption { text-wrap: pretty; }
+.viewer-tools, .viewer-nav, .viewer-tools button, .viewer-original {
+    display: flex; align-items: center; justify-content: center;
+}
+.viewer-tools { gap: 1rem; font-size: 0.8rem; }
+.viewer-nav { gap: 0.35rem; }
+.viewer-nav[hidden] { display: none; }
+.viewer-count { font-variant-numeric: tabular-nums; min-width: 3.6em; text-align: center; }
+.viewer-tools button, .viewer-original {
+    height: 44px; font: inherit; border-radius: 24px; cursor: pointer; color: #fff;
+    border: 1px solid rgb(255 255 255 / 28%); background: rgb(255 255 255 / 5%);
+}
+.viewer-tools button { width: 44px; touch-action: manipulation; }
+.viewer-original { padding-inline: 0.9rem; gap: 0.28rem; }
+.viewer-tools :is(button, a):hover { color: white; background: rgb(255 255 255 / 16%); }
+.viewer-tools :focus-visible { outline: 2px solid white; outline-offset: 2px; }
+.viewer-tools svg { pointer-events: none; width: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+@media (max-width: 640px), (max-height: 460px) {
+    .image-viewer { padding-inline: 0.5rem; }
+    .image-viewer-figure { gap: 0.4rem; }
+    .viewer-tools { gap: 0.6rem; font-size: 0.76rem; }
+    .viewer-nav { gap: 0.1rem; }
+    .viewer-original { padding-inline: 0.7rem; }
+}
+@media (max-height: 460px) {
+    .image-viewer { padding-block: 0.35rem; }
+    .image-viewer-figure { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: minmax(0, 1fr) auto; }
+    .image-viewer-stage { grid-column: 1 / -1; }
+    .image-viewer-caption { align-self: center; max-height: 3em; }
+}
+@media print {
+    .zoom-hint, .gallery-tools, .pub-preview,
+    :is(.hero-visual, .activity-photo-card > a, .research-focus-figure > a)::before,
+    :is(.hero-visual, .activity-photo-card > a, .research-focus-figure > a)::after { display: none; }
+}

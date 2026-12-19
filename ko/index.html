@@ -436,12 +436,10 @@
         border-radius: 6px;
         box-shadow: 0 16px 48px rgba(0,0,0,0.14);
         opacity: 0; visibility: hidden;
-        transform: translateY(12px);
-        transition: opacity 0.25s, visibility 0.25s, transform 0.25s cubic-bezier(0.4,0,0.2,1);
         z-index: 800;
     }
     .pub-preview.visible {
-        opacity: 1; visibility: visible; transform: translateY(0);
+        opacity: 1; visibility: visible;
     }
     .pub-preview-img {
         width: 100%; height: auto; max-height: 280px;
@@ -457,7 +455,6 @@
         line-height: 1.5;
         letter-spacing: 0.01em;
     }
-    .pub-item[data-fig] { cursor: pointer; }
     @media (max-width: 768px) {
         .pub-preview { display: none; }
     }
@@ -594,8 +591,6 @@
         font-family:var(--font-sans); transition:all var(--transition); width:100%;
     }
     .pub-show-more:hover { border-color:var(--accent); color:var(--accent); }
-    .pub-show-more .arrow { transition:transform 0.3s; }
-    .pub-show-more.expanded .arrow { transform:rotate(180deg); }
     .pub-title { font-size:0.95rem; font-weight:600; margin-bottom:0.2rem; line-height:1.4; }
     .pub-title a { color:inherit; text-decoration:none; }
     .pub-title a:hover { color:var(--accent); text-decoration:underline; }
@@ -1216,11 +1211,20 @@
     </style>
     <link rel="stylesheet" href="../assets/scroll-motion.css?v=e97082b8a1">
     <script defer src="../assets/scroll-motion.js?v=432117dfdf"></script>
+    <link rel="stylesheet" href="../assets/site-controls.css?v=30fc640f9d">
+    <link rel="stylesheet" href="../assets/image-viewer.css?v=ceaf56f7ed">
+    <script defer src="../assets/site-controls.js?v=5e0a74e719"></script>
+    <script defer src="../assets/image-viewer.js?v=3e9c7c3850"></script>
+    <noscript><style>
+        .pub-tabs, .pub-show-more, .conf-show-more, .hamburger, .back-to-top { display: none; }
+        #panel-all .pub-list-items:not(.expanded) .pub-item:nth-child(n+6), .list-items .conf-hidden { display: block; }
+    </style></noscript>
 </head>
 <body>
 
+<a class="skip-nav" href="#profile-name">본문으로 건너뛰기</a>
 <!-- Navigation -->
-<nav class="gnb" id="gnb">
+<nav class="gnb" id="gnb" aria-label="주요 메뉴">
     <div class="gnb-inner">
         <a href="#" class="gnb-logo">정민수 박사</a>
         <ul class="gnb-menu" id="gnbMenu">
@@ -1231,12 +1235,13 @@
             <li><a href="#highlights">학회</a></li>
             <li><a href="#awards">수상</a></li>
             <li><a href="#skills">역량</a></li>
+            <li><a href="#patents">특허·교육</a></li>
             <li><a href="#media">미디어</a></li>
             <li><a href="#contact">연락처</a></li>
         </ul>
         <div class="gnb-right">
-            <a href="/" class="lang-toggle">EN</a>
-            <button class="hamburger" id="hamburger" aria-label="메뉴">
+            <a href="/" class="lang-toggle" hreflang="en" aria-label="View in English">EN</a>
+            <button class="hamburger" id="hamburger" type="button" aria-controls="gnbMenu" aria-expanded="false" aria-label="메뉴">
                 <span></span><span></span><span></span>
             </button>
         </div>
@@ -1249,6 +1254,7 @@
     <a href="#research" data-section="research">연구</a>
     <a href="#publications" data-section="publications">논문</a>
     <a href="#education" data-section="education">학력</a>
+    <a href="#highlights" data-section="highlights">학회</a>
     <a href="#awards" data-section="awards">수상</a>
     <a href="#skills" data-section="skills">역량</a>
     <a href="#patents" data-section="patents">특허</a>
@@ -1260,12 +1266,12 @@
 <section class="hero" aria-labelledby="profile-name">
     <div class="hero-inner">
         <div class="hero-intro">
-            <div class="hero-visual">
+            <a href="../profile.jpg" class="hero-visual" data-image-viewer aria-label="프로필 사진 크게 보기">
                 <img alt="정민수" class="hero-photo" height="771" src="../profile.jpg" width="600"/>
-            </div>
+            </a>
             <div class="hero-text">
                 <div class="hero-heading">
-                    <h1 id="profile-name" class="hero-name">정민수</h1>
+                    <h1 id="profile-name" tabindex="-1" class="hero-name">정민수</h1>
                     <p class="hero-name-kr">Minsoo Jeong (Minsoo Jung), Ph.D.</p>
                 </div>
                 <div class="hero-bio">
@@ -1275,7 +1281,7 @@
                         <span>식물과학과 · Maeli Melotto 연구실.</span>
                     </p>
                     <p class="hero-affil">
-                        <strong>세종과학펠로우십 연구책임자</strong><span class="hero-funding-source"><span class="hero-funding-separator"> · </span>한국연구재단 (2026–2031)</span>
+                        <a class="funding-link" href="#funding" title="연구 지원 내역 보기"><strong>세종과학펠로우십 연구책임자</strong><span aria-hidden="true"> ↓</span></a><span class="hero-funding-source"><span class="hero-funding-separator"> · </span>한국연구재단 (2026–2031)</span>
                         <span class="hero-home-affiliation">경북대학교 박사후연구원</span>
                     </p>
                 </div>
@@ -1287,9 +1293,9 @@
                         <a href="https://www.linkedin.com/in/minsoojeong" rel="noopener" target="_blank" title="LinkedIn">LinkedIn</a>
                     </div>
                     <div class="hero-emails" role="group" aria-label="이메일 주소">
-                        <button aria-label="UC Davis 이메일 주소 보기" class="email-reveal" data-d="ucdavis.edu" data-u="msjung" onclick="revealEmail(this)" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 6 8.5 6.5L20.5 6"/></svg> UC Davis 이메일</button>
-                        <button aria-label="Gmail 이메일 주소 보기" class="email-reveal" data-d="gmail.com" data-u="msjeong326" onclick="revealEmail(this)" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 6 8.5 6.5L20.5 6"/></svg> Gmail</button>
-                        <button aria-label="경북대 이메일 주소 보기" class="email-reveal" data-d="knu.ac.kr" data-u="minsoo0326" onclick="revealEmail(this)" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 6 8.5 6.5L20.5 6"/></svg> 경북대 이메일</button>
+                        <button aria-label="UC Davis 이메일 주소 보기" class="email-reveal" data-d="ucdavis.edu" data-u="msjung" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 6 8.5 6.5L20.5 6"/></svg> UC Davis 이메일</button>
+                        <button aria-label="Gmail 이메일 주소 보기" class="email-reveal" data-d="gmail.com" data-u="msjeong326" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 6 8.5 6.5L20.5 6"/></svg> Gmail</button>
+                        <button aria-label="경북대 이메일 주소 보기" class="email-reveal" data-d="knu.ac.kr" data-u="minsoo0326" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 6 8.5 6.5L20.5 6"/></svg> 경북대 이메일</button>
                     </div>
                 </div>
             </div>
@@ -1381,6 +1387,7 @@
         <div class="research-focus reveal" aria-labelledby="research-focus-title">
             <div class="research-focus-heading">
                 <h3 id="research-focus-title">연구 질문과 접근 방법</h3>
+                <p class="zoom-hint"><span>그림을 클릭하면 크게 볼 수 있습니다.</span><span>그림을 누르면 크게 볼 수 있습니다.</span></p>
                 <a class="research-focus-all" href="#publications">전체 논문 <span aria-hidden="true">→</span></a>
             </div>
             <article class="research-focus-row" data-research-theme="plant">
@@ -1803,6 +1810,10 @@
             <p class="section-subtitle">뉴질랜드·미국·국내에서의 구두·포스터 발표와 연구 세미나.</p>
         </div>
         <div class="gallery reveal">
+            <div class="gallery-tools">
+                <p class="zoom-hint"><span>사진을 클릭하면 크게 볼 수 있습니다.</span><span>사진을 누르면 크게 볼 수 있습니다.</span></p>
+                <a class="section-jump" href="#conferences">발표 목록 <span aria-hidden="true">↓</span></a>
+            </div>
             <div class="activity-photo-grid" data-conference-group="international">
                 <figure class="activity-photo-card activity-photo-card--featured" id="isme20-photo">
                     <a href="../photos/isme20-2026-auckland-talk.png" target="_blank" rel="noopener" aria-label="ISME20 발표 사진 확대">
@@ -1905,7 +1916,7 @@
                     </div>
                 </div>
             </div>
-            <div id="conferences">
+            <div id="conferences" tabindex="-1">
                 <div class="col-title">학회 발표 (대표 실적)</div>
                 <div class="list-items" id="conferenceList">
                     <div class="list-item">
@@ -1947,7 +1958,7 @@
         </div>
 
         <!-- Grants -->
-        <div class="section-header reveal" style="margin-top:3rem;">
+        <div id="funding" class="section-header reveal" style="margin-top:3rem;">
             <h2 class="section-title" style="font-size:1.5rem;">연구 지원</h2>
         </div>
         <div class="grants-list reveal">
@@ -2098,7 +2109,8 @@
                 <div class="media-body">
                     <div class="media-date">2026.12.10</div>
                     <div class="media-title">마이크로시스틴 농도에 따른 낙동강 미생물 군집과 항생제 내성 유전자 분석</div>
-                    <div class="media-source">정민수 · 발표 영상 보기</div>
+                    <div class="media-source">정민수</div>
+                    <span class="media-action">발표 영상 보기 <span aria-hidden="true">↗</span></span>
                 </div>
             </a>
             <a class="media-card" href="https://www.ibric.org/bric/hanbitsa/han-interview.do?mode=view&amp;id=103965&amp;authorId=54422" hreflang="ko" target="_blank" rel="noopener">
@@ -2110,6 +2122,7 @@
                     <div class="media-date">2026.11.13</div>
                     <div class="media-title">낙동강의 녹조 독소와 항생제 내성 유전자는 어떤 관계가 있을까?</div>
                     <div class="media-source">정민수 · UC Davis, 경북대학교</div>
+                    <span class="media-action">한빛사 인터뷰 읽기 <span aria-hidden="true">↗</span></span>
                 </div>
             </a>
             <a class="media-card" href="https://www.knu.ac.kr/wbbs/wbbs/bbs/btin/viewBtin.action?bbs_cde=28&btin.bbs_cde=28&btin.doc_no=1336954&btin.appl_no=000000&btin.page=1&menu_idx=214" target="_blank" rel="noopener">
@@ -2120,6 +2133,7 @@
                     <div class="media-date">2026.03.13</div>
                     <div class="media-title">경북대 연구자 7명, '2026 세종과학펠로우십' 선정</div>
                     <div class="media-source">경북대학교 뉴스</div>
+                    <span class="media-action">경북대학교 기사 읽기 <span aria-hidden="true">↗</span></span>
                 </div>
             </a>
         </div>
@@ -2143,7 +2157,7 @@
                         </div>
                         <div>
                             <div class="contact-label">이메일</div>
-                            <div class="contact-value"><div class="email-list"><button type="button" class="email-disclosure" data-u="msjung" data-d="ucdavis.edu" onclick="revealEmail(this)" aria-label="UC Davis 이메일 주소 보기"><span>UC Davis</span><span class="email-disclosure-action">주소 보기</span></button> <button type="button" class="email-disclosure" data-u="msjeong326" data-d="gmail.com" onclick="revealEmail(this)" aria-label="Gmail 이메일 주소 보기"><span>Gmail</span><span class="email-disclosure-action">주소 보기</span></button> <button type="button" class="email-disclosure" data-u="minsoo0326" data-d="knu.ac.kr" onclick="revealEmail(this)" aria-label="경북대 이메일 주소 보기"><span>경북대</span><span class="email-disclosure-action">주소 보기</span></button></div></div>
+                            <div class="contact-value"><div class="email-list"><button type="button" class="email-disclosure" data-u="msjung" data-d="ucdavis.edu" aria-label="UC Davis 이메일 주소 보기"><span>UC Davis</span><span class="email-disclosure-action">주소 보기</span></button> <button type="button" class="email-disclosure" data-u="msjeong326" data-d="gmail.com" aria-label="Gmail 이메일 주소 보기"><span>Gmail</span><span class="email-disclosure-action">주소 보기</span></button> <button type="button" class="email-disclosure" data-u="minsoo0326" data-d="knu.ac.kr" aria-label="경북대 이메일 주소 보기"><span>경북대</span><span class="email-disclosure-action">주소 보기</span></button></div></div>
                         </div>
                     </div>
                     <div class="contact-card">
@@ -2176,18 +2190,18 @@
                 <div class="ref-list">
                     <div class="ref-card">
                         <div class="ref-name">신재호 교수</div>
-                        <div class="ref-role">지도교수 -- 경북대학교 응용생명과학부</div>
-                        <div class="ref-email"><button type="button" class="email-disclosure email-disclosure--inline" data-u="jhshin" data-d="knu.ac.kr" onclick="revealEmail(this)" aria-label="이메일 주소 보기">이메일 보기</button></div>
+                        <div class="ref-role">지도교수 · 경북대학교 응용생명과학부</div>
+                        <div class="ref-email"><button type="button" class="email-disclosure email-disclosure--inline" data-u="jhshin" data-d="knu.ac.kr" aria-label="이메일 주소 보기">이메일 보기</button></div>
                     </div>
                     <div class="ref-card">
                         <div class="ref-name">이승준 교수</div>
                         <div class="ref-role">경북대학교 응용생명과학부</div>
-                        <div class="ref-email"><button type="button" class="email-disclosure email-disclosure--inline" data-u="paul0528" data-d="knu.ac.kr" onclick="revealEmail(this)" aria-label="이메일 주소 보기">이메일 보기</button></div>
+                        <div class="ref-email"><button type="button" class="email-disclosure email-disclosure--inline" data-u="paul0528" data-d="knu.ac.kr" aria-label="이메일 주소 보기">이메일 보기</button></div>
                     </div>
                     <div class="ref-card">
                         <div class="ref-name">Maeli Melotto 교수</div>
                         <div class="ref-role">UC Davis 식물과학과</div>
-                        <div class="ref-email"><button type="button" class="email-disclosure email-disclosure--inline" data-u="melotto" data-d="ucdavis.edu" onclick="revealEmail(this)" aria-label="이메일 주소 보기">이메일 보기</button></div>
+                        <div class="ref-email"><button type="button" class="email-disclosure email-disclosure--inline" data-u="melotto" data-d="ucdavis.edu" aria-label="이메일 주소 보기">이메일 보기</button></div>
                     </div>
                 </div>
             </div>
@@ -2206,7 +2220,7 @@
             <a href="#about">소개</a>
             <a href="#publications">논문</a>
             <a href="#contact">연락처</a>
-            <div class="email-list"><button type="button" class="email-disclosure email-disclosure--inline" data-u="msjung" data-d="ucdavis.edu" onclick="revealEmail(this)" aria-label="UC Davis 이메일 주소 보기">UC Davis 이메일</button> <button type="button" class="email-disclosure email-disclosure--inline" data-u="msjeong326" data-d="gmail.com" onclick="revealEmail(this)" aria-label="Gmail 이메일 주소 보기">Gmail</button> <button type="button" class="email-disclosure email-disclosure--inline" data-u="minsoo0326" data-d="knu.ac.kr" onclick="revealEmail(this)" aria-label="경북대 이메일 주소 보기">경북대 이메일</button></div>
+            <div class="email-list"><button type="button" class="email-disclosure email-disclosure--inline" data-u="msjung" data-d="ucdavis.edu" aria-label="UC Davis 이메일 주소 보기">UC Davis 이메일</button> <button type="button" class="email-disclosure email-disclosure--inline" data-u="msjeong326" data-d="gmail.com" aria-label="Gmail 이메일 주소 보기">Gmail</button> <button type="button" class="email-disclosure email-disclosure--inline" data-u="minsoo0326" data-d="knu.ac.kr" aria-label="경북대 이메일 주소 보기">경북대 이메일</button></div>
         </div>
     </div>
     <div class="footer-bottom">
@@ -2214,306 +2228,35 @@
     </div>
 </footer>
 
-<button class="back-to-top" id="backToTop" aria-label="맨 위로">
+<button type="button" class="back-to-top" id="backToTop" aria-label="맨 위로">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
 </button>
 
 <!-- On-page image viewer -->
-<dialog class="image-viewer" id="imageViewer" aria-label="사진 확대 보기" aria-describedby="imageViewerCaption" data-open-label="사진 확대">
-    <button class="image-viewer-close" type="button" aria-label="사진 닫기" autofocus><span aria-hidden="true">×</span></button>
+<dialog class="image-viewer" id="imageViewer" aria-label="이미지 크게 보기" aria-describedby="imageViewerCaption" data-open-label="사진 확대">
+    <button class="image-viewer-close" type="button" aria-label="이미지 닫기" autofocus><span aria-hidden="true">×</span></button>
     <figure class="image-viewer-figure">
         <div class="image-viewer-stage">
             <img class="image-viewer-image" id="imageViewerImage" alt="" hidden>
             <p class="image-viewer-error" id="imageViewerError" role="status" hidden>이미지를 불러오지 못했습니다. 닫은 뒤 다시 시도해 주세요.</p>
         </div>
-        <figcaption class="image-viewer-caption" id="imageViewerCaption"></figcaption>
+        <figcaption class="image-viewer-caption" id="imageViewerCaption" aria-live="polite" aria-atomic="true"></figcaption>
+        <div class="viewer-tools">
+            <div class="viewer-nav" hidden>
+                <button type="button" class="viewer-prev" aria-label="이전 이미지" aria-keyshortcuts="ArrowLeft"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+                <span class="viewer-count"></span>
+                <button type="button" class="viewer-next" aria-label="다음 이미지" aria-keyshortcuts="ArrowRight"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+            </div>
+            <a class="viewer-original" target="_blank" rel="noopener">원본 열기 <span aria-hidden="true">↗</span></a>
+        </div>
     </figure>
 </dialog>
 
 <!-- Publication figure preview (floating) -->
 <div class="pub-preview" id="pubPreview" aria-hidden="true">
-    <img class="pub-preview-img" id="pubPreviewImg" src="" alt="">
+    <img class="pub-preview-img" id="pubPreviewImg" alt="">
     <div class="pub-preview-cap" id="pubPreviewCap"></div>
 </div>
 
-<script>
-(function() {
-    'use strict';
-
-    var hamburger = document.getElementById('hamburger');
-    var gnbMenu = document.getElementById('gnbMenu');
-    hamburger.addEventListener('click', function() { gnbMenu.classList.toggle('open'); });
-    gnbMenu.querySelectorAll('a').forEach(function(a) {
-        a.addEventListener('click', function() { gnbMenu.classList.remove('open'); });
-    });
-
-    var gnb = document.getElementById('gnb');
-    var navAnchors = gnbMenu.querySelectorAll('a[href^="#"]');
-    var sideProgress = document.getElementById('sideProgress');
-    var sideAnchors = sideProgress ? sideProgress.querySelectorAll('a[href^="#"]') : [];
-
-    function onScroll() {
-        var scrollY = window.scrollY;
-        var current = '';
-        document.querySelectorAll('section[id]').forEach(function(s) {
-            if (s.offsetTop - 120 <= scrollY) { current = s.getAttribute('id'); }
-        });
-        navAnchors.forEach(function(a) {
-            a.classList.remove('active');
-            if (a.getAttribute('href') === '#' + current) { a.classList.add('active'); }
-        });
-        sideAnchors.forEach(function(a) {
-            a.classList.remove('active');
-            if (a.getAttribute('href') === '#' + current) { a.classList.add('active'); }
-        });
-        var btt = document.getElementById('backToTop');
-        if (scrollY > 500) { btt.classList.add('visible'); }
-        else { btt.classList.remove('visible'); }
-    }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-
-    document.getElementById('backToTop').addEventListener('click', function() {
-        window.scrollTo({ top: 0 });
-    });
-
-    // Publication figure preview (hover, event delegation for cloned tab items)
-    var pubPreview = document.getElementById('pubPreview');
-    var pubPreviewImg = document.getElementById('pubPreviewImg');
-    var pubPreviewCap = document.getElementById('pubPreviewCap');
-    if (pubPreview) {
-        document.addEventListener('mouseover', function(e) {
-            var item = e.target.closest && e.target.closest('.pub-item[data-fig]');
-            if (!item) return;
-            if (item.contains(e.relatedTarget)) return;
-            pubPreviewImg.src = item.getAttribute('data-fig');
-            pubPreviewCap.textContent = item.getAttribute('data-fig-cap') || '';
-            pubPreview.classList.add('visible');
-        });
-        document.addEventListener('mouseout', function(e) {
-            var item = e.target.closest && e.target.closest('.pub-item[data-fig]');
-            if (!item) return;
-            if (item.contains(e.relatedTarget)) return;
-            pubPreview.classList.remove('visible');
-        });
-    }
-
-    // Publication Tabs — collect from all source panels
-    var masterItems = document.querySelectorAll('#panel-all .pub-item, #panel-review .pub-item');
-    var genPanels = { lead: [], coauthor: [], corresponding: [] };
-    masterItems.forEach(function(item) {
-        var type = item.getAttribute('data-type') || '';
-        var published = type.indexOf('inpress') === -1 && type.indexOf('review') === -1;
-        if (published && type.indexOf('lead') !== -1) genPanels.lead.push(item.cloneNode(true));
-        if (published && type.indexOf('coauthor') !== -1) genPanels.coauthor.push(item.cloneNode(true));
-        if (published && type.indexOf('corresponding') !== -1) genPanels.corresponding.push(item.cloneNode(true));
-    });
-    ['lead', 'coauthor', 'corresponding'].forEach(function(key) {
-        var panel = document.getElementById('panel-' + key);
-        var list = document.createElement('div');
-        list.className = 'pub-list-items';
-        genPanels[key].forEach(function(node) { list.appendChild(node); });
-        panel.appendChild(list);
-    });
-    document.querySelectorAll('.pub-tab').forEach(function(tab) {
-        tab.addEventListener('click', function() {
-            document.querySelectorAll('.pub-tab').forEach(function(t) { t.classList.remove('active'); });
-            document.querySelectorAll('.pub-panel').forEach(function(p) { p.classList.remove('active'); });
-            tab.classList.add('active');
-            document.getElementById('panel-' + tab.getAttribute('data-tab')).classList.add('active');
-        });
-    });
-
-    // Show More publications toggle
-    var showMoreBtn = document.getElementById('pubShowMore');
-    if (showMoreBtn) {
-        showMoreBtn.addEventListener('click', function() {
-            var list = document.querySelector('#panel-all .pub-list-items');
-            list.classList.toggle('expanded');
-            this.classList.toggle('expanded');
-            if (list.classList.contains('expanded')) {
-                this.innerHTML = '접기 <span class="arrow">&#9650;</span>';
-            } else {
-                this.innerHTML = '전체 논문 보기 <span class="arrow">&#9660;</span>';
-            }
-        });
-    }
-
-    // Conference show more toggle
-    var confBtn = document.getElementById('confShowMore');
-    if (confBtn) {
-        confBtn.addEventListener('click', function() {
-            var list = this.previousElementSibling;
-            list.classList.toggle('conf-expanded');
-            this.setAttribute('aria-expanded', String(list.classList.contains('conf-expanded')));
-            this.textContent = list.classList.contains('conf-expanded') ? '접기 ▲' : '더보기 ▼';
-        });
-    }
-
-})();
-
-    // Reveal an email address as a normal mail link and retain keyboard focus.
-    function revealEmail(button) {
-        var address = button.getAttribute('data-u') + '@' + button.getAttribute('data-d');
-        var link = document.createElement('a');
-        link.href = 'mailto:' + address;
-        link.textContent = address;
-        link.className = 'email-link';
-        if (button.classList.contains('email-disclosure') && !button.classList.contains('email-disclosure--inline')) {
-            link.classList.add('email-disclosure-result');
-        }
-        button.replaceWith(link);
-        link.focus({ preventScroll: true });
-    }
-</script>
-<script>
-(function() {
-    'use strict';
-    var viewer = document.getElementById('imageViewer');
-    if (!viewer || typeof viewer.showModal !== 'function') return;
-
-    var image = document.getElementById('imageViewerImage');
-    var caption = document.getElementById('imageViewerCaption');
-    var error = document.getElementById('imageViewerError');
-    var closeButton = viewer.querySelector('.image-viewer-close');
-    var opener = null;
-    var scrollPosition = null;
-    var triggers = document.querySelectorAll(
-        '.activity-photo-card a, .research-focus-figure > a, ' +
-        '.hero-photo, .pub-thumb, .pub-figure-link[data-image-viewer]'
-    );
-
-    function imageDetails(trigger) {
-        var thumbnail = trigger.matches('img') ? trigger : trigger.querySelector('img');
-        var figure = trigger.closest('figure');
-        var figureCaption = figure && figure.querySelector('figcaption');
-        var galleryCaption = trigger.querySelector('.gallery-cap');
-        var publication = trigger.closest('.pub-item[data-fig]');
-        var description = figureCaption || galleryCaption;
-        var text = description ? description.innerText : '';
-        if (!text && publication) text = publication.getAttribute('data-fig-cap') || '';
-        var alt = thumbnail ? thumbnail.alt : trigger.getAttribute('aria-label');
-        return {
-            src: publication ? publication.getAttribute('data-fig') :
-                (trigger.getAttribute('href') || (thumbnail && (thumbnail.currentSrc || thumbnail.src))),
-            alt: alt || '',
-            caption: (text || alt || '').replace(/\s+/g, ' ').trim()
-        };
-    }
-
-    // Anchor the close control to the actual contained image, including portrait images.
-    function positionCloseButton() {
-        if (!viewer.open) return;
-        if (image.hidden || !image.complete || !image.naturalWidth) {
-            closeButton.style.removeProperty('left');
-            closeButton.style.removeProperty('right');
-            closeButton.style.removeProperty('top');
-            return;
-        }
-        var bounds = image.getBoundingClientRect();
-        var dialogBounds = viewer.getBoundingClientRect();
-        var size = closeButton.getBoundingClientRect().width;
-        closeButton.style.right = 'auto';
-        closeButton.style.left = Math.max(8, bounds.right - dialogBounds.left - size - 8) + 'px';
-        closeButton.style.top = Math.max(8, bounds.top - dialogBounds.top + 8) + 'px';
-    }
-
-    function scheduleClosePosition() {
-        window.requestAnimationFrame(positionCloseButton);
-    }
-
-    function openImage(trigger) {
-        var details = imageDetails(trigger);
-        if (!details.src) return;
-        opener = trigger;
-        if (!viewer.open) scrollPosition = { x: window.scrollX, y: window.scrollY };
-        error.hidden = true;
-        image.hidden = false;
-        image.alt = details.alt;
-        caption.textContent = details.caption;
-        image.src = details.src;
-        document.documentElement.classList.add('image-viewer-open');
-        if (!viewer.open) viewer.showModal();
-        positionCloseButton();
-        scheduleClosePosition();
-        closeButton.focus({ preventScroll: true });
-    }
-
-    triggers.forEach(function(trigger) {
-        trigger.setAttribute('data-image-viewer', '');
-        trigger.setAttribute('aria-haspopup', 'dialog');
-        if (!trigger.matches('a, button')) {
-            trigger.setAttribute('role', 'button');
-            trigger.tabIndex = 0;
-            trigger.setAttribute('aria-label', viewer.getAttribute('data-open-label') + ': ' +
-                (trigger.getAttribute('alt') || imageDetails(trigger).caption));
-        }
-    });
-
-    document.addEventListener('click', function(event) {
-        if (event.defaultPrevented || event.button !== 0 || event.ctrlKey ||
-            event.metaKey || event.shiftKey || event.altKey) return;
-        var trigger = event.target.closest('[data-image-viewer]');
-        if (!trigger) return;
-        event.preventDefault();
-        openImage(trigger);
-    });
-
-    document.addEventListener('keydown', function(event) {
-        if (event.key !== 'Enter' && event.key !== ' ') return;
-        var trigger = event.target.closest('[data-image-viewer][role="button"]');
-        if (!trigger) return;
-        event.preventDefault();
-        openImage(trigger);
-    });
-
-    // The close button is the viewer's only interactive control.
-    viewer.addEventListener('keydown', function(event) {
-        if (event.key !== 'Tab') return;
-        event.preventDefault();
-        closeButton.focus({ preventScroll: true });
-    });
-
-    closeButton.addEventListener('click', function() { viewer.close(); });
-    viewer.addEventListener('click', function(event) {
-        if (event.target === viewer || event.target.classList.contains('image-viewer-stage') ||
-            event.target.classList.contains('image-viewer-figure')) viewer.close();
-    });
-    viewer.addEventListener('close', function() {
-        var root = document.documentElement;
-        var previousScrollBehavior = root.style.scrollBehavior;
-        root.style.scrollBehavior = 'auto';
-        root.classList.remove('image-viewer-open');
-        closeButton.style.removeProperty('left');
-        closeButton.style.removeProperty('right');
-        closeButton.style.removeProperty('top');
-        image.removeAttribute('src');
-        image.hidden = true;
-        error.hidden = true;
-        caption.textContent = '';
-        if (opener && opener.isConnected) opener.focus({ preventScroll: true });
-        if (scrollPosition) window.scrollTo(scrollPosition.x, scrollPosition.y);
-        root.style.scrollBehavior = previousScrollBehavior;
-        scrollPosition = null;
-        opener = null;
-    });
-    window.addEventListener('resize', scheduleClosePosition);
-    if (typeof ResizeObserver === 'function') {
-        var imageResizeObserver = new ResizeObserver(scheduleClosePosition);
-        imageResizeObserver.observe(image);
-        imageResizeObserver.observe(viewer.querySelector('.image-viewer-stage'));
-    }
-    image.addEventListener('load', function() {
-        error.hidden = true;
-        scheduleClosePosition();
-    });
-    image.addEventListener('error', function() {
-        if (!viewer.open) return;
-        image.hidden = true;
-        error.hidden = false;
-        positionCloseButton();
-    });
-})();
-</script>
 </body>
 </html>
