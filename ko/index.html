@@ -1030,10 +1030,33 @@
         .institution-logo-knu { width: 210px; }
     }
 
-    #about .section-header,
-    #about .about-intro { text-align: center; }
-    .about-intro { margin-bottom: 2rem; }
-    .about-intro .section-subtitle { margin-inline: auto; text-wrap: balance; }
+    #about .section-header { text-align: center; margin-bottom: 1.75rem; }
+    .about-intro {
+        max-width: 42rem;
+        margin: 0 auto 2.5rem;
+        text-align: center;
+        text-wrap: balance;
+        overflow-wrap: anywhere;
+        font-size: clamp(1rem, 1.4vw, 1.1rem);
+        font-weight: 450;
+        line-height: 1.7;
+        letter-spacing: -0.022em;
+        color: #606773;
+    }
+    .about-intro p + p { margin-top: 1.15em; }
+    .about-intro strong { color: var(--text-primary); font-weight: 650; }
+    .about-intro .about-lead {
+        font-size: clamp(1.24rem, 2.5vw, 1.75rem);
+        line-height: 1.4;
+        font-weight: 550;
+        letter-spacing: -0.035em;
+        margin-bottom: 1em;
+    }
+    .about-lead strong { font-weight: 700; }
+    .about-intro p > span { display: block; }
+    @media (min-width: 19em) {
+        .about-intro p:not(.about-lead) strong { white-space: nowrap; }
+    }
 
     /* Full-frame academic photographs with captions outside the image. */
     .activity-photo-card a { display: block; }
@@ -1430,8 +1453,10 @@
             <h2 class="section-title">연구 소개</h2>
         </div>
         <div class="about-intro reveal">
-            <p class="section-subtitle" style="max-width:880px;">환경 조건과 미생물 군집이 작물의 건강에 어떤 영향을 주는지 연구합니다. <strong>통제된 식물–미생물 실험</strong>, <strong>미생물·숙주 멀티오믹스 통합</strong>, <strong>재현 가능한 분석 파이프라인</strong>을 함께 활용해 연구 질문을 검증할 수 있는 실험과 분석을 설계합니다. 실험 설계부터 데이터 통합, 통계 분석, 생물학적 해석까지 이어지는 과정에 기여할 수 있다는 것이 제 강점입니다.</p>
-            <p class="section-subtitle" style="max-width:880px;margin-top:1.25rem;">토양과 하천의 미생물 생태, 노토바이오틱 작물 실험, 영상 기반 작물 표현형 분석을 다뤄 왔습니다. UC Davis에서는 상추의 질병과 관련 미생물 군집을 연구하며, 이러한 변화가 농산물 안전성과 인간 건강에 어떤 잠재적 의미를 갖는지 살펴보고 있습니다. 식물학·미생물 생태학·전산 분석을 함께 활용하는 연구와 협업을 지향합니다.</p>
+            <p class="about-lead"><strong>환경과 미생물이 작물 건강에</strong> <span>미치는 영향을 연구합니다.</span></p>
+            <p>토양과 하천의 미생물 군집을 조사해 왔습니다. <span>직접 설계한 <strong>식물–미생물 실험</strong>에서는 미생물 조합에 따른 오이의 반응을 비교합니다.</span></p>
+            <p>작물의 변화를 영상으로 측정하고, 식물과 미생물의 <strong>멀티오믹스 데이터</strong>를 함께 분석합니다. <span>실험 설계부터 결과 해석까지 연구팀과 협업하며, 재현&nbsp;가능한 분석 파이프라인을 구축합니다.</span></p>
+            <p>UC&nbsp;Davis에서는 상추에 병이 생길 때 미생물 군집이 어떻게 달라지는지 연구합니다. <span>이 변화가 <strong>농산물 안전성과 인간 건강</strong>에 어떤 의미가 있는지 살펴봅니다.</span></p>
         </div>
         <div class="about-pipeline reveal">
             <div class="pipe-label">연구팀에 기여할 수 있는 일</div>
