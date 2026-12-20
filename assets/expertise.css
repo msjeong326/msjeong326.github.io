@@ -148,11 +148,11 @@
     .expertise-panel details:not([open]) summary:hover { background: var(--paper); color: var(--ink); }
 }
 @media (prefers-reduced-motion: no-preference) {
-    .expertise-panel summary { transition: background-color 160ms ease; }
+    .expertise-panel details, .expertise-panel summary { transition: background-color 220ms ease; }
     .expertise-panel summary::after { transition: transform 200ms ease; }
-    .expertise-panel details[open] .expertise-content { animation: show-expertise 225ms ease-out; }
+    .expertise-panel details[open] .expertise-content { animation: show-expertise 320ms ease-out; }
     @keyframes show-expertise {
-        from { opacity: 0; transform: translateY(-4px); }
+        from { opacity: 0; transform: translateY(-7px); }
         to { opacity: 1; transform: none; }
     }
 }
