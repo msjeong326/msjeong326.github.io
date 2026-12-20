@@ -504,21 +504,6 @@
         color:var(--text-primary); letter-spacing:-0.01em;
     }
     .about-card-desc { font-size:0.88rem; color:var(--text-secondary); line-height:1.65; }
-    /* Cards */
-    .card-grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:1.25rem; }
-    .card {
-        background:var(--bg-card); border:1px solid var(--border-color);
-        border-radius:var(--radius-md); padding:1.5rem;
-    }
-    .card:hover { border-color:var(--accent); }
-    .card-title { font-size:1.1rem; font-weight:700; margin-bottom:0.4rem; line-height:1.3; }
-    .card-desc { font-size:0.88rem; color:var(--text-secondary); line-height:1.6; margin-bottom:0.75rem; }
-    .card-tags { display:flex; flex-wrap:wrap; gap:0.35rem; }
-    .card-tag {
-        font-size:0.78rem; padding:0.2rem 0.55rem; border-radius:100px;
-        background:var(--tag-bg); color:var(--tag-text); font-weight:500;
-    }
-
     /* Media Gallery */
     .media-grid {
         display:grid; grid-template-columns:repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap:1.25rem;
@@ -778,7 +763,6 @@
     }
     @media (max-width:768px) {
         .about-grid { grid-template-columns:1fr; }
-        .card-grid { grid-template-columns:1fr; }
         .two-col { grid-template-columns:1fr; }
         .skills-grid { grid-template-columns:1fr; }
         .compact-grid { grid-template-columns:1fr; }
@@ -791,7 +775,7 @@
     /* === Anthropic-anchored (sans, oversized, restraint) === */
 
     body, .section-title, .section-subtitle,
-    .about-card-title, .about-card-desc, .card-title, .card-desc,
+    .about-card-title, .about-card-desc,
     .pub-title a, .pub-authors, .pub-journal { font-style: normal; }
 
     .open-banner {
@@ -856,26 +840,6 @@
         line-height: 1.65;
         color: var(--text-secondary);
     }
-    .card {
-        border-radius: 8px;
-        border-color: var(--border-color);
-        background: var(--bg-card);
-    }
-    .card-title {
-        font-family: var(--font-sans);
-        font-weight: 700;
-        letter-spacing: -0.015em;
-    }
-    .card-desc { font-family: var(--font-sans); color: var(--text-secondary); }
-    .card-tag {
-        background: var(--bg-secondary);
-        border: none;
-        color: var(--text-secondary);
-        border-radius: 100px;
-        font-family: var(--font-sans);
-        padding: 0.22rem 0.7rem;
-    }
-
     .pub-item {
         border-radius: 0;
         border-left: 2px solid transparent;
@@ -937,14 +901,12 @@
             margin-bottom: 0.25rem !important;
         }
         .about-grid,
-        .card-grid,
         .two-col,
         .skills-grid,
         .compact-grid,
         .contact-refs {
             grid-template-columns: 1fr !important;
         }
-        .card-grid .card { grid-column: auto !important; }
         .footer-links {
             flex-wrap: wrap;
             justify-content: center;
@@ -1208,6 +1170,7 @@
     <script defer src="assets/scroll-motion.js?v=e48c680333"></script>
     <link rel="stylesheet" href="assets/site-controls.css?v=30fc640f9d">
     <link rel="stylesheet" href="assets/image-viewer.css?v=ceaf56f7ed">
+    <link rel="stylesheet" href="assets/expertise.css?v=10fa5ad235">
     <script defer src="assets/site-controls.js?v=5e0a74e719"></script>
     <script defer src="assets/image-viewer.js?v=3e9c7c3850"></script>
     <noscript><style>
@@ -1418,7 +1381,7 @@
                 <p class="zoom-hint"><span>Click a figure to enlarge it.</span><span>Tap a figure to enlarge it.</span></p>
                 <a class="research-focus-all" href="#publications">All publications <span aria-hidden="true">→</span></a>
             </div>
-            <article class="research-focus-row" data-research-theme="plant">
+            <article class="research-focus-row" data-research-theme="plant" id="study-plant" tabindex="-1">
                 <div class="research-focus-copy">
                     <div class="research-focus-topic">Plant–microbe interactions</div>
                     <h4 class="research-focus-question">How do microbes relate to plant health?</h4>
@@ -1434,7 +1397,7 @@
                     <figcaption>Treatment schematic supplied by Minsoo Jeong · Gnotobiotic cucumber experiments</figcaption>
                 </figure>
             </article>
-            <article class="research-focus-row" data-research-theme="soil">
+            <article class="research-focus-row" data-research-theme="soil" id="study-soil" tabindex="-1">
                 <div class="research-focus-copy">
                     <div class="research-focus-topic">Soil microbiomes and machine learning</div>
                     <h4 class="research-focus-question">Can soil microbes reveal a field’s planting history?</h4>
@@ -1448,7 +1411,7 @@
                     <figcaption>Kwon et al. · Applied Soil Ecology (2026)<div class="research-figure-links"><a href="https://www.sciencedirect.com/science/article/pii/S0929139326006499" target="_blank" rel="noopener">Figure source</a><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div></figcaption>
                 </figure>
             </article>
-            <article class="research-focus-row" data-research-theme="ai">
+            <article class="research-focus-row" data-research-theme="ai" id="study-ai" tabindex="-1">
                 <div class="research-focus-copy">
                     <div class="research-focus-topic">AI for crop phenotyping</div>
                     <h4 class="research-focus-question">Can AI detect nutrient stress in crops?</h4>
@@ -1462,7 +1425,7 @@
                     <figcaption>Jeong et al. · Scientific Reports (2025) · Figure 4<div class="research-figure-links"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12012061/#Fig4" target="_blank" rel="noopener">Figure source</a><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a></div></figcaption>
                 </figure>
             </article>
-            <article class="research-focus-row" data-research-theme="river">
+            <article class="research-focus-row" data-research-theme="river" id="study-river" tabindex="-1">
                 <div class="research-focus-copy">
                     <div class="research-focus-topic">River metagenomics</div>
                     <h4 class="research-focus-question">Do river communities and resistance profiles change together?</h4>
@@ -1492,67 +1455,123 @@
                 </figure>
             </article>
         </div>
-        <div class="card-grid reveal">
-            <div class="card">
-                <h3 class="card-title">Environment &amp; Soil Microbiomes</h3>
-                <p class="card-desc">Environmental change, soil and aquatic microbial communities, community assembly, cyanobacterial blooms, and resistance-gene profiles.</p>
-                <div class="card-tags">
-                    <span class="card-tag">Soil</span>
-                    <span class="card-tag">Water</span>
-                    <span class="card-tag">Blooms</span>
-                    <span class="card-tag">ARG Dynamics</span>
-                    <span class="card-tag">Assembly</span>
-                </div>
+        <div class="expertise" id="expertise">
+            <div class="expertise-panel topics">
+                <h3>Research topics
+                    <svg class="expertise-art" aria-hidden="true" viewBox="0 0 280 84" preserveAspectRatio="none">
+                        <g fill="none" stroke="#8df9d8" stroke-width="1.2">
+                            <path id="terrain" d="M-6 79C42 78 33 12 92 36S165 77 193 41 241 3 302 28"/>
+                            <use href="#terrain" y="-18" opacity=".35"/><use href="#terrain" y="-12" opacity=".5"/>
+                            <use href="#terrain" y="-6" opacity=".72"/><use href="#terrain" y="6" opacity=".85"/>
+                            <use href="#terrain" y="12" opacity=".73"/><use href="#terrain" y="18" opacity=".65"/>
+                            <use href="#terrain" y="24" opacity=".54"/><use href="#terrain" y="30" opacity=".43"/>
+                            <use href="#terrain" y="36" opacity=".32"/><use href="#terrain" y="42" opacity=".26"/>
+                        </g>
+                    </svg>
+                </h3>
+                <details open>
+                    <summary>
+                        <span class="expertise-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M2 10 8 3l4 5 3-3 7 7H2Zm0 6c4-3 6 3 10 0s6 3 10 0M2 20c4-3 6 3 10 0s6 3 10 0"/></svg>
+                        </span>
+                        <span><strong>Environment &amp; Soil Microbiomes</strong><span class="expertise-prompt">What shapes microbial communities in soil and water?</span></span>
+                    </summary>
+                    <div class="expertise-content">
+                        <p>I study how microbial communities assemble in soil and water. In the Nakdong River, I compared microbial communities and antibiotic resistance genes across a range of microcystin concentrations.</p>
+                        <ul class="expertise-tools" role="list"><li>Soil</li><li>Water</li><li>Blooms</li><li>ARG Dynamics</li><li>Assembly</li></ul>
+                        <div class="expertise-links">
+                            <a href="#study-river">Nakdong River study <span aria-hidden="true">↑</span></a>
+                        </div>
+                    </div>
+                </details>
+                <details>
+                    <summary>
+                        <span class="expertise-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4.5 16.5C1 6 13 7 20 3c1 11-4 18-12 15M3 21 15 10m-5 5 4 .2M8 17v-4"/></svg>
+                        </span>
+                        <span><strong>Crop Health &amp; Disease</strong><span class="expertise-prompt">How do different microbes affect cucumber growth?</span></span>
+                    </summary>
+                    <div class="expertise-content">
+                        <p>I grow cucumbers with defined combinations of microbes to compare plant growth. I also track how leaf microbes and metabolites change as disease progresses.</p>
+                        <ul class="expertise-tools" role="list"><li>Gnotobiotics</li><li>Phyllosphere</li><li>Rhizosphere</li></ul>
+                        <div class="expertise-links">
+                            <a href="#study-plant">Cucumber experiment <span aria-hidden="true">↑</span></a>
+                        </div>
+                    </div>
+                </details>
+                <details>
+                    <summary>
+                        <span class="expertise-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 2 3.8 5.5V11c0 5 4.5 9 8.2 11 3.7-2 8.2-6 8.2-11V5.5ZM8 11.8l2.7 2.7L16 9"/></svg>
+                        </span>
+                        <span><strong>Produce Safety &amp; Human Health</strong><span class="expertise-prompt">How does disease affect microbes on lettuce leaves?</span></span>
+                    </summary>
+                    <div class="expertise-content">
+                        <p>At UC Davis, I study how microbial communities on lettuce leaves change with disease and what those changes could mean for produce safety and human health.</p>
+                        <ul class="expertise-tools" role="list"><li>Lettuce</li><li>Plant Disease</li><li>Produce Safety</li><li>Human Health</li></ul>
+                        <div class="expertise-links">
+                            <span>UC Davis · Ongoing research</span>
+                        </div>
+                    </div>
+                </details>
             </div>
-            <div class="card">
-                <h3 class="card-title">Crop Health &amp; Disease</h3>
-                <p class="card-desc">Controlled plant–microbe experiments and multi-omics to investigate microbial contributions to plant health, disease, and crop responses.</p>
-                <div class="card-tags">
-                    <span class="card-tag">Gnotobiotics</span>
-                    <span class="card-tag">Phyllosphere</span>
-                    <span class="card-tag">Rhizosphere</span>
-                </div>
-            </div>
-            <div class="card">
-                <h3 class="card-title">Produce Safety &amp; Human Health</h3>
-                <p class="card-desc">Ongoing lettuce research at UC Davis explores how plant disease and associated microbiomes may relate to produce safety and potential risks to human health.</p>
-                <div class="card-tags">
-                    <span class="card-tag">Lettuce</span>
-                    <span class="card-tag">Plant Disease</span>
-                    <span class="card-tag">Produce Safety</span>
-                    <span class="card-tag">Human Health</span>
-                </div>
-            </div>
-            <div class="card">
-                <h3 class="card-title">Multi-omics &amp; Metabolomics</h3>
-                <p class="card-desc">Integrating WMS, RNA-seq, metabolomics, ddPCR, and amplicon sequencing.</p>
-                <div class="card-tags">
-                    <span class="card-tag">WMS</span>
-                    <span class="card-tag">RNA-seq</span>
-                    <span class="card-tag">Metabolomics</span>
-                    <span class="card-tag">ddPCR</span>
-                </div>
-            </div>
-            <div class="card">
-                <h3 class="card-title">AI &amp; Predictive Modeling</h3>
-                <p class="card-desc">I use machine learning to classify soil microbial profiles and deep learning to detect nutrient deficiencies in crop images.</p>
-                <div class="card-tags">
-                    <span class="card-tag">PyTorch</span>
-                    <span class="card-tag">YOLOv8</span>
-                    <span class="card-tag">XGBoost</span>
-                    <span class="card-tag">GNN</span>
-                </div>
-            </div>
-            <div class="card">
-                <h3 class="card-title">Bioinformatics &amp; Computational Ecology</h3>
-                <p class="card-desc">Metagenome assembly, MAG binning, functional annotation, null models, and network analysis.</p>
-                <div class="card-tags">
-                    <span class="card-tag">MAG Binning</span>
-                    <span class="card-tag">eggNOG</span>
-                    <span class="card-tag">Network Analysis</span>
-                    <span class="card-tag">PERMANOVA</span>
-                    <span class="card-tag">antiSMASH</span>
-                </div>
+            <div class="expertise-panel methods">
+                <h3>Analytical methods
+                    <svg class="expertise-art" aria-hidden="true" viewBox="0 0 280 84" preserveAspectRatio="none">
+                        <path fill="none" stroke="#a1d3ff" opacity=".55" d="M-5 24 49 47 106 20 152 59 208 24 256 54 290 16M49 47 97 86 106 20 161-6 152 59 214 92 208 24 242-6 256 54 290 83M12 94 49 47 48-6 106 20 208 24 290 16M97 86 152 59 256 54 214 92M161-6 208 24"/>
+                        <g fill="#d0e8ff">
+                            <circle cx="49" cy="47" r="3"/><circle cx="106" cy="20" r="3"/>
+                            <circle cx="152" cy="59" r="4"/><circle cx="208" cy="24" r="4"/>
+                            <circle cx="256" cy="54" r="3"/>
+                        </g>
+                    </svg>
+                </h3>
+                <details open>
+                    <summary>
+                        <span class="expertise-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="m5 6 5-2m4 0 5 2M4 9v6m16-6v6m-9 4-5-2m12 0-5 2M6 8l4 3m4 0 4-3m-6 6v3"/><circle cx="4" cy="7" r="2"/><circle cx="20" cy="7" r="2"/><circle cx="12" cy="3" r="2"/><circle cx="4" cy="17" r="2"/><circle cx="20" cy="17" r="2"/><circle cx="12" cy="12" r="2.5"/><circle cx="12" cy="20" r="2"/></svg>
+                        </span>
+                        <span><strong>AI &amp; Predictive Modeling</strong><span class="expertise-prompt">Predicting cropping history and detecting stress</span></span>
+                    </summary>
+                    <div class="expertise-content">
+                        <p>We used machine learning to identify replanted ginseng fields from soil bacterial profiles and tested the model on new samples. I used deep learning to classify nutrient deficiencies in soybean leaf images.</p>
+                        <ul class="expertise-tools" role="list"><li>PyTorch</li><li>YOLOv8</li><li>XGBoost</li><li>GNN</li></ul>
+                        <div class="expertise-links">
+                            <a href="#study-soil">Ginseng replanting <span aria-hidden="true">↑</span></a>
+                            <a href="#study-ai">Soybean deficiencies <span aria-hidden="true">↑</span></a>
+                        </div>
+                    </div>
+                </details>
+                <details>
+                    <summary>
+                        <span class="expertise-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 2c0 11 14 9 14 20M19 2c0 11-14 9-14 20M6 5h12M6 19h12M9 9h6M9 15h6"/></svg>
+                        </span>
+                        <span><strong>Multi-omics &amp; Metabolomics</strong><span class="expertise-prompt">Linking leaf microbes and plant metabolism</span></span>
+                    </summary>
+                    <div class="expertise-content">
+                        <p>I tracked changes in the cucumber leaf microbiome and metabolome as powdery mildew progressed. Across projects, I integrate metagenomic, amplicon, transcriptomic and metabolomic data.</p>
+                        <ul class="expertise-tools" role="list"><li>WMS</li><li>RNA-seq</li><li>Metabolomics</li><li>ddPCR</li></ul>
+                        <div class="expertise-links">
+                            <a href="https://doi.org/10.1186/s40793-026-00991-8" target="_blank" rel="noopener">Powdery mildew paper <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </div>
+                </details>
+                <details>
+                    <summary>
+                        <span class="expertise-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 8h20M6 11l3 3-3 3m6-1h5"/></svg>
+                        </span>
+                        <span><strong>Bioinformatics &amp; Computational Ecology</strong><span class="expertise-prompt">From genomes to microbial communities</span></span>
+                    </summary>
+                    <div class="expertise-content">
+                        <p>I assemble metagenomes, recover microbial genomes and annotate gene functions. I use null models and network analysis to examine community assembly and associations among microbes.</p>
+                        <ul class="expertise-tools" role="list"><li>MAG Binning</li><li>eggNOG</li><li>Network Analysis</li><li>PERMANOVA</li><li>antiSMASH</li></ul>
+                        <div class="expertise-links">
+                            <a href="#study-river">River metagenomics <span aria-hidden="true">↑</span></a>
+                        </div>
+                    </div>
+                </details>
             </div>
         </div>
     </div>

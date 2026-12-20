@@ -504,21 +504,6 @@
         color:var(--text-primary); letter-spacing:-0.01em;
     }
     .about-card-desc { font-size:0.88rem; color:var(--text-secondary); line-height:1.65; }
-    /* Cards */
-    .card-grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:1.25rem; }
-    .card {
-        background:var(--bg-card); border:1px solid var(--border-color);
-        border-radius:var(--radius-md); padding:1.5rem;
-    }
-    .card:hover { border-color:var(--accent); }
-    .card-title { font-size:1.1rem; font-weight:700; margin-bottom:0.4rem; line-height:1.3; }
-    .card-desc { font-size:0.88rem; color:var(--text-secondary); line-height:1.6; margin-bottom:0.75rem; }
-    .card-tags { display:flex; flex-wrap:wrap; gap:0.35rem; }
-    .card-tag {
-        font-size:0.78rem; padding:0.2rem 0.55rem; border-radius:100px;
-        background:var(--tag-bg); color:var(--tag-text); font-weight:500;
-    }
-
     /* Media Gallery */
     .media-grid {
         display:grid; grid-template-columns:repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap:1.25rem;
@@ -766,7 +751,6 @@
     }
     @media (max-width:768px) {
         .about-grid { grid-template-columns:1fr; }
-        .card-grid { grid-template-columns:1fr; }
         .two-col { grid-template-columns:1fr; }
         .skills-grid { grid-template-columns:1fr; }
         .compact-grid { grid-template-columns:1fr; }
@@ -780,7 +764,7 @@
 
     /* All italic killed at default — italic reserved for em emphasis only */
     body, .section-title, .section-subtitle,
-    .about-card-title, .about-card-desc, .card-title, .card-desc,
+    .about-card-title, .about-card-desc,
     .pub-title a, .pub-authors, .pub-journal { font-style: normal; }
 
     .open-banner {
@@ -845,26 +829,6 @@
         line-height: 1.65;
         color: var(--text-secondary);
     }
-    .card {
-        border-radius: 8px;
-        border-color: var(--border-color);
-        background: var(--bg-card);
-    }
-    .card-title {
-        font-family: var(--font-sans);
-        font-weight: 700;
-        letter-spacing: -0.015em;
-    }
-    .card-desc { font-family: var(--font-sans); color: var(--text-secondary); }
-    .card-tag {
-        background: var(--bg-secondary);
-        border: none;
-        color: var(--text-secondary);
-        border-radius: 100px;
-        font-family: var(--font-sans);
-        padding: 0.22rem 0.7rem;
-    }
-
     .pub-item {
         border-radius: 0;
         border-left: 2px solid transparent;
@@ -926,14 +890,12 @@
             margin-bottom: 0.25rem !important;
         }
         .about-grid,
-        .card-grid,
         .two-col,
         .skills-grid,
         .compact-grid,
         .contact-refs {
             grid-template-columns: 1fr !important;
         }
-        .card-grid .card { grid-column: auto !important; }
         .footer-links {
             flex-wrap: wrap;
             justify-content: center;
@@ -1197,6 +1159,7 @@
     <script defer src="../assets/scroll-motion.js?v=e48c680333"></script>
     <link rel="stylesheet" href="../assets/site-controls.css?v=30fc640f9d">
     <link rel="stylesheet" href="../assets/image-viewer.css?v=ceaf56f7ed">
+    <link rel="stylesheet" href="../assets/expertise.css?v=10fa5ad235">
     <script defer src="../assets/site-controls.js?v=5e0a74e719"></script>
     <script defer src="../assets/image-viewer.js?v=3e9c7c3850"></script>
     <noscript><style>
@@ -1407,7 +1370,7 @@
                 <p class="zoom-hint"><span>그림을 클릭하면 크게 볼 수 있습니다.</span><span>그림을 누르면 크게 볼 수 있습니다.</span></p>
                 <a class="research-focus-all" href="#publications">전체 논문 <span aria-hidden="true">→</span></a>
             </div>
-            <article class="research-focus-row" data-research-theme="plant">
+            <article class="research-focus-row" data-research-theme="plant" id="study-plant" tabindex="-1">
                 <div class="research-focus-copy">
                     <div class="research-focus-topic">식물–미생물 상호작용</div>
                     <h4 class="research-focus-question">미생물은 식물 건강과 어떻게 연결될까?</h4>
@@ -1423,7 +1386,7 @@
                     <figcaption>정민수 제공 실험 모식도 · 노토바이오틱 오이 실험</figcaption>
                 </figure>
             </article>
-            <article class="research-focus-row" data-research-theme="soil">
+            <article class="research-focus-row" data-research-theme="soil" id="study-soil" tabindex="-1">
                 <div class="research-focus-copy">
                     <div class="research-focus-topic">토양 마이크로바이옴과 머신러닝</div>
                     <h4 class="research-focus-question">토양 미생물로 인삼 재배 이력을 알 수 있을까?</h4>
@@ -1437,7 +1400,7 @@
                     <figcaption>Kwon et al. · Applied Soil Ecology (2026)<div class="research-figure-links"><a href="https://www.sciencedirect.com/science/article/pii/S0929139326006499" target="_blank" rel="noopener">그림 출처</a><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div></figcaption>
                 </figure>
             </article>
-            <article class="research-focus-row" data-research-theme="ai">
+            <article class="research-focus-row" data-research-theme="ai" id="study-ai" tabindex="-1">
                 <div class="research-focus-copy">
                     <div class="research-focus-topic">작물 표현형과 AI</div>
                     <h4 class="research-focus-question">AI로 작물의 영양 결핍을 찾아낼 수 있을까?</h4>
@@ -1451,7 +1414,7 @@
                     <figcaption>Jeong et al. · Scientific Reports (2025) · Figure 4<div class="research-figure-links"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12012061/#Fig4" target="_blank" rel="noopener">그림 출처</a><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a></div></figcaption>
                 </figure>
             </article>
-            <article class="research-focus-row" data-research-theme="river">
+            <article class="research-focus-row" data-research-theme="river" id="study-river" tabindex="-1">
                 <div class="research-focus-copy">
                     <div class="research-focus-topic">하천 메타게놈</div>
                     <h4 class="research-focus-question">하천의 미생물 군집이 달라지면 내성 유전자 구성도 바뀔까?</h4>
@@ -1481,67 +1444,123 @@
                 </figure>
             </article>
         </div>
-        <div class="card-grid reveal">
-            <div class="card">
-                <h3 class="card-title">환경과 토양 마이크로바이옴</h3>
-                <p class="card-desc">환경 변화에 따른 토양·수계 미생물 군집, 군집 형성, 녹조, 항생제 내성 유전자 프로파일을 연구합니다.</p>
-                <div class="card-tags">
-                    <span class="card-tag">토양</span>
-                    <span class="card-tag">수계</span>
-                    <span class="card-tag">녹조</span>
-                    <span class="card-tag">ARG Dynamics</span>
-                    <span class="card-tag">Assembly</span>
-                </div>
+        <div class="expertise" id="expertise">
+            <div class="expertise-panel topics">
+                <h3>연구 주제
+                    <svg class="expertise-art" aria-hidden="true" viewBox="0 0 280 84" preserveAspectRatio="none">
+                        <g fill="none" stroke="#8df9d8" stroke-width="1.2">
+                            <path id="terrain" d="M-6 79C42 78 33 12 92 36S165 77 193 41 241 3 302 28"/>
+                            <use href="#terrain" y="-18" opacity=".35"/><use href="#terrain" y="-12" opacity=".5"/>
+                            <use href="#terrain" y="-6" opacity=".72"/><use href="#terrain" y="6" opacity=".85"/>
+                            <use href="#terrain" y="12" opacity=".73"/><use href="#terrain" y="18" opacity=".65"/>
+                            <use href="#terrain" y="24" opacity=".54"/><use href="#terrain" y="30" opacity=".43"/>
+                            <use href="#terrain" y="36" opacity=".32"/><use href="#terrain" y="42" opacity=".26"/>
+                        </g>
+                    </svg>
+                </h3>
+                <details open>
+                    <summary>
+                        <span class="expertise-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M2 10 8 3l4 5 3-3 7 7H2Zm0 6c4-3 6 3 10 0s6 3 10 0M2 20c4-3 6 3 10 0s6 3 10 0"/></svg>
+                        </span>
+                        <span><strong>환경과 토양 마이크로바이옴</strong><span class="expertise-prompt">토양과 하천의 미생물 군집은 어떻게 달라질까?</span></span>
+                    </summary>
+                    <div class="expertise-content">
+                        <p>토양과 물에서 미생물 군집이 형성되는 과정을 연구합니다. 낙동강에서는 녹조 독소 농도에 따라 미생물 군집과 항생제 내성 유전자 구성을 비교했습니다.</p>
+                        <ul class="expertise-tools" role="list"><li>토양</li><li>수계</li><li>녹조</li><li>ARG Dynamics</li><li>Assembly</li></ul>
+                        <div class="expertise-links">
+                            <a href="#study-river">낙동강 연구 보기 <span aria-hidden="true">↑</span></a>
+                        </div>
+                    </div>
+                </details>
+                <details>
+                    <summary>
+                        <span class="expertise-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4.5 16.5C1 6 13 7 20 3c1 11-4 18-12 15M3 21 15 10m-5 5 4 .2M8 17v-4"/></svg>
+                        </span>
+                        <span><strong>작물 건강과 질병</strong><span class="expertise-prompt">미생물 조합에 따라 오이의 생장이 달라질까?</span></span>
+                    </summary>
+                    <div class="expertise-content">
+                        <p>오이에 어떤 미생물을 함께 처리하는지에 따라 생장이 어떻게 달라지는지 비교합니다. 흰가루병 연구에서는 병이 진행되는 동안 잎의 미생물과 대사물질을 추적했습니다.</p>
+                        <ul class="expertise-tools" role="list"><li>Gnotobiotics</li><li>Phyllosphere</li><li>Rhizosphere</li></ul>
+                        <div class="expertise-links">
+                            <a href="#study-plant">오이 실험 설계 보기 <span aria-hidden="true">↑</span></a>
+                        </div>
+                    </div>
+                </details>
+                <details>
+                    <summary>
+                        <span class="expertise-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M12 2 3.8 5.5V11c0 5 4.5 9 8.2 11 3.7-2 8.2-6 8.2-11V5.5ZM8 11.8l2.7 2.7L16 9"/></svg>
+                        </span>
+                        <span><strong>농산물 안전성과 인간 건강</strong><span class="expertise-prompt">상추에 병이 생기면 잎의 미생물은 어떻게 변할까?</span></span>
+                    </summary>
+                    <div class="expertise-content">
+                        <p>UC Davis에서 상추 잎 표면의 미생물 군집을 연구합니다. 식물 질병에 따른 군집 변화가 농산물 안전성과 사람의 건강에 어떤 의미가 있는지 살펴봅니다.</p>
+                        <ul class="expertise-tools" role="list"><li>상추</li><li>식물 질병</li><li>농산물 안전성</li><li>인간 건강</li></ul>
+                        <div class="expertise-links">
+                            <span>UC Davis · 진행 중인 연구</span>
+                        </div>
+                    </div>
+                </details>
             </div>
-            <div class="card">
-                <h3 class="card-title">작물 건강과 질병</h3>
-                <p class="card-desc">통제된 식물–미생물 실험과 멀티오믹스로 미생물이 식물 건강, 질병과 작물 반응에 어떻게 관여하는지 살핍니다.</p>
-                <div class="card-tags">
-                    <span class="card-tag">Gnotobiotics</span>
-                    <span class="card-tag">Phyllosphere</span>
-                    <span class="card-tag">Rhizosphere</span>
-                </div>
-            </div>
-            <div class="card">
-                <h3 class="card-title">농산물 안전성과 인간 건강</h3>
-                <p class="card-desc">UC Davis의 상추 연구를 통해 식물 질병과 관련 미생물 군집이 농산물 안전성 및 인간 건강에 대한 잠재적 위험과 어떻게 연결되는지 탐구합니다.</p>
-                <div class="card-tags">
-                    <span class="card-tag">상추</span>
-                    <span class="card-tag">식물 질병</span>
-                    <span class="card-tag">농산물 안전성</span>
-                    <span class="card-tag">인간 건강</span>
-                </div>
-            </div>
-            <div class="card">
-                <h3 class="card-title">멀티오믹스와 대사체학</h3>
-                <p class="card-desc">WMS, RNA-seq, 대사체학, ddPCR, 앰플리콘 시퀀싱을 통합 분석합니다.</p>
-                <div class="card-tags">
-                    <span class="card-tag">WMS</span>
-                    <span class="card-tag">RNA-seq</span>
-                    <span class="card-tag">Metabolomics</span>
-                    <span class="card-tag">ddPCR</span>
-                </div>
-            </div>
-            <div class="card">
-                <h3 class="card-title">AI와 예측 모델링</h3>
-                <p class="card-desc">미생물 군집의 구성과 작물의 반응을 분석합니다. 토양 세균 데이터에는 머신러닝을, 작물 영상에는 딥러닝을 적용합니다.</p>
-                <div class="card-tags">
-                    <span class="card-tag">PyTorch</span>
-                    <span class="card-tag">YOLOv8</span>
-                    <span class="card-tag">XGBoost</span>
-                    <span class="card-tag">GNN</span>
-                </div>
-            </div>
-            <div class="card">
-                <h3 class="card-title">생물정보학과 전산생태학</h3>
-                <p class="card-desc">메타유전체 어셈블리, MAG 비닝, 기능 주석, 널 모델과 네트워크 분석을 수행합니다.</p>
-                <div class="card-tags">
-                    <span class="card-tag">MAG Binning</span>
-                    <span class="card-tag">eggNOG</span>
-                    <span class="card-tag">Network Analysis</span>
-                    <span class="card-tag">PERMANOVA</span>
-                    <span class="card-tag">antiSMASH</span>
-                </div>
+            <div class="expertise-panel methods">
+                <h3>분석 방법
+                    <svg class="expertise-art" aria-hidden="true" viewBox="0 0 280 84" preserveAspectRatio="none">
+                        <path fill="none" stroke="#a1d3ff" opacity=".55" d="M-5 24 49 47 106 20 152 59 208 24 256 54 290 16M49 47 97 86 106 20 161-6 152 59 214 92 208 24 242-6 256 54 290 83M12 94 49 47 48-6 106 20 208 24 290 16M97 86 152 59 256 54 214 92M161-6 208 24"/>
+                        <g fill="#d0e8ff">
+                            <circle cx="49" cy="47" r="3"/><circle cx="106" cy="20" r="3"/>
+                            <circle cx="152" cy="59" r="4"/><circle cx="208" cy="24" r="4"/>
+                            <circle cx="256" cy="54" r="3"/>
+                        </g>
+                    </svg>
+                </h3>
+                <details open>
+                    <summary>
+                        <span class="expertise-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="m5 6 5-2m4 0 5 2M4 9v6m16-6v6m-9 4-5-2m12 0-5 2M6 8l4 3m4 0 4-3m-6 6v3"/><circle cx="4" cy="7" r="2"/><circle cx="20" cy="7" r="2"/><circle cx="12" cy="3" r="2"/><circle cx="4" cy="17" r="2"/><circle cx="20" cy="17" r="2"/><circle cx="12" cy="12" r="2.5"/><circle cx="12" cy="20" r="2"/></svg>
+                        </span>
+                        <span><strong>AI와 예측 모델링</strong><span class="expertise-prompt">토양 세균으로 재배 이력 예측 · 잎 사진으로 영양 결핍 판별</span></span>
+                    </summary>
+                    <div class="expertise-content">
+                        <p>토양 세균 데이터로 인삼 재배 이력을 예측하는 머신러닝 모델을 만들고 새 시료로 검증했습니다. 콩 잎 사진에서는 딥러닝으로 영양 결핍 증상을 찾아 유형별로 분류했습니다.</p>
+                        <ul class="expertise-tools" role="list"><li>PyTorch</li><li>YOLOv8</li><li>XGBoost</li><li>GNN</li></ul>
+                        <div class="expertise-links">
+                            <a href="#study-soil">인삼 재배 이력 <span aria-hidden="true">↑</span></a>
+                            <a href="#study-ai">콩의 영양 결핍 <span aria-hidden="true">↑</span></a>
+                        </div>
+                    </div>
+                </details>
+                <details>
+                    <summary>
+                        <span class="expertise-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 2c0 11 14 9 14 20M19 2c0 11-14 9-14 20M6 5h12M6 19h12M9 9h6M9 15h6"/></svg>
+                        </span>
+                        <span><strong>멀티오믹스와 대사체학</strong><span class="expertise-prompt">잎의 미생물과 식물의 대사 반응을 함께 분석</span></span>
+                    </summary>
+                    <div class="expertise-content">
+                        <p>미생물 군집이 변할 때 식물에서 어떤 대사물질이 함께 달라지는지 분석합니다. 연구 질문에 따라 메타유전체, 앰플리콘, 전사체와 대사체 데이터를 통합합니다.</p>
+                        <ul class="expertise-tools" role="list"><li>WMS</li><li>RNA-seq</li><li>Metabolomics</li><li>ddPCR</li></ul>
+                        <div class="expertise-links">
+                            <a href="https://doi.org/10.1186/s40793-026-00991-8" target="_blank" rel="noopener">오이 흰가루병 논문 읽기 <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </div>
+                </details>
+                <details>
+                    <summary>
+                        <span class="expertise-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 8h20M6 11l3 3-3 3m6-1h5"/></svg>
+                        </span>
+                        <span><strong>생물정보학과 전산생태학</strong><span class="expertise-prompt">미생물 유전체 복원과 군집 형성 과정 분석</span></span>
+                    </summary>
+                    <div class="expertise-content">
+                        <p>메타유전체 데이터를 조립해 미생물별 유전체를 복원하고 유전자 기능을 추정합니다. 널 모델과 네트워크 분석으로 군집 형성 과정과 미생물 간의 연관성을 살펴봅니다.</p>
+                        <ul class="expertise-tools" role="list"><li>MAG Binning</li><li>eggNOG</li><li>Network Analysis</li><li>PERMANOVA</li><li>antiSMASH</li></ul>
+                        <div class="expertise-links">
+                            <a href="#study-river">하천 메타유전체 연구 보기 <span aria-hidden="true">↑</span></a>
+                        </div>
+                    </div>
+                </details>
             </div>
         </div>
     </div>
