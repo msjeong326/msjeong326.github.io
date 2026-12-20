@@ -654,12 +654,10 @@
         letter-spacing:0.04em; padding:0.12rem 0.45rem; border-radius:100px;
         display:inline-block; margin-right:0.4rem;
     }
-    #highlights, #awards { --oral-red: #b91c1c; }
-    .conf-type-badge--oral { background: #fef2f2; color: var(--oral-red); }
-    .oral-label { color: var(--oral-red); }
-    span.oral-label { white-space: nowrap; }
-    .conf-featured .list-item-detail { color: var(--oral-red); font-weight: 650; text-wrap: balance; }
-    .conf-featured .conf-type-badge--oral { box-shadow: inset 0 0 0 1px #f3adad; }
+    .conf-type-badge--oral { background: #c81e2c; color: #fff; }
+    .conf-type-badge--lecture { background: var(--tag-bg); color: var(--tag-text); }
+    .oral-label { white-space: nowrap; }
+    .conf-featured .list-item-detail { font-weight: 650; text-wrap: balance; }
     .conf-type-badge--poster { background:var(--tag-bg-alt); color:var(--tag-text-alt); }
     .conf-award-badge {
         font-size:0.75rem; font-weight:700; padding:0.08rem 0.35rem;
@@ -724,6 +722,8 @@
     .ref-email { font-size:0.82rem; }
 
     /* Grants */
+    h2.grant-heading { margin: 2.25rem 0 1rem; font-size: 1.5rem; line-height: 1.25; text-wrap: balance; }
+    #funding { margin-top: 3rem; }
     .grant-line {
         display:flex; flex-wrap:wrap; align-items:baseline; gap:0.5rem; padding:0.5rem 0;
         border-bottom:1px solid var(--border-color); font-size:0.88rem;
@@ -1277,7 +1277,7 @@
                         <span>Department of Plant Sciences · Melotto Lab.</span>
                     </p>
                     <p class="hero-affil">
-                        <a class="funding-link" href="#funding" title="See research funding"><strong>Sejong Science Fellow</strong><span aria-hidden="true"> ↓</span></a><span class="hero-funding-source"><span class="hero-funding-separator"> · </span>NRF (2026–2031)</span>
+                        <a class="funding-link" href="#funding" title="View research grants awarded"><strong>Sejong Science Fellow</strong><span aria-hidden="true"> ↓</span></a><span class="hero-funding-source"><span class="hero-funding-separator"> · </span>NRF (2026–2031)</span>
                         <span class="hero-home-affiliation">Postdoctoral Researcher, Kyungpook National University</span>
                     </p>
                 </div>
@@ -1816,7 +1816,7 @@
                     </a>
                     <figcaption>
                         <div class="activity-kicker">ISME20 · Auckland, New Zealand · August&nbsp;2026</div>
-                        <div class="activity-title oral-label">Oral presentation at the 20th International Symposium on Microbial Ecology</div>
+                        <div class="activity-title">Oral presentation at the 20th International Symposium on Microbial Ecology</div>
                     </figcaption>
                 </figure>
                 <figure class="activity-photo-card" data-conference-photo="asm-2023-stage">
@@ -1927,7 +1927,7 @@
                     <div class="list-item">
                         <div class="list-item-detail"><span class="conf-type-badge conf-type-badge--poster">Poster</span> ASM Microbe 2025, Los Angeles, USA</div>
                     </div>
-                    <div class="list-item"><div class="list-item-detail"><span class="conf-type-badge conf-type-badge--oral">Symposium lecture</span> KSABC International Symposium · Jeju, Korea · June 2026</div></div>
+                    <div class="list-item"><div class="list-item-detail"><span class="conf-type-badge conf-type-badge--lecture">Symposium lecture</span> KSABC International Symposium · Jeju, Korea · June 2026</div></div>
                     <div class="list-item"><div class="list-item-detail"><span class="conf-type-badge conf-type-badge--oral">Oral</span> Korean Society of Environmental Health · Gwangju, Korea · November 2025</div></div>
                     <div class="list-item conf-hidden">
                         <div class="list-item-detail"><span class="conf-type-badge conf-type-badge--oral">Oral</span> BK21 FOUR Research Symposium, Jan 2024 <span class="conf-award-badge">🥉</span></div>
@@ -1953,13 +1953,15 @@
         </div>
 
         <!-- Grants -->
-        <div id="funding" class="section-header reveal" style="margin-top:3rem;">
-            <h2 class="section-title" style="font-size:1.5rem;">Research Funding</h2>
-        </div>
+        <h2 id="funding" class="section-title grant-heading reveal">Research Grants Awarded</h2>
         <div class="grants-list reveal">
 <div class="grant-line"><span class="grant-name">Sejong Science Fellowship</span><span class="grant-meta">NRF · PI · 2026–2031</span><span class="grant-amount">US$89,500 / year</span></div>
 <div class="grant-line"><span class="grant-name">Outstanding Early-Career Researcher Support</span><span class="grant-meta">KNU · PI · 2026–2027</span><span class="grant-amount">≈ US$7,500</span></div>
 <div class="grant-line"><span class="grant-name">Doctoral Student Research Fellowship</span><span class="grant-meta">NRF · PI · 2023–2025</span><span class="grant-amount">≈ US$30,200 total</span></div>
+        </div>
+
+        <h2 class="section-title grant-heading reveal">Assistantships &amp; Fellowships</h2>
+        <div class="grants-list reveal">
 <div class="grant-line"><span class="grant-name">Graduate Teaching Assistantship</span><span class="grant-meta">BK21 FOUR · May 2024–Feb 2025</span><span class="grant-amount">≈ US$3,800 total</span></div>
 <div class="grant-line"><span class="grant-name">KNU Ph.D. Fellowship</span><span class="grant-meta">BK21 FOUR · 2022–2023</span></div>
 <div class="grant-line"><span class="grant-name">Research Assistantship (Grade 3)</span><span class="grant-meta">KNU · 2023–2024</span></div>

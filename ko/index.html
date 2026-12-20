@@ -649,12 +649,10 @@
         letter-spacing:0.04em; padding:0.12rem 0.45rem; border-radius:100px;
         display:inline-block; margin-right:0.4rem;
     }
-    #highlights, #awards { --oral-red: #b91c1c; }
-    .conf-type-badge--oral { background: #fef2f2; color: var(--oral-red); }
-    .oral-label { color: var(--oral-red); }
-    span.oral-label { white-space: nowrap; }
-    .conf-featured .list-item-detail { color: var(--oral-red); font-weight: 650; text-wrap: balance; }
-    .conf-featured .conf-type-badge--oral { box-shadow: inset 0 0 0 1px #f3adad; }
+    .conf-type-badge--oral { background: #c81e2c; color: #fff; }
+    .conf-type-badge--lecture { background: var(--tag-bg); color: var(--tag-text); }
+    .oral-label { white-space: nowrap; }
+    .conf-featured .list-item-detail { font-weight: 650; text-wrap: balance; }
     .conf-type-badge--poster { background:var(--tag-bg-alt); color:var(--tag-text-alt); }
     .conf-award-badge {
         font-size:0.75rem; font-weight:700; padding:0.08rem 0.35rem;
@@ -715,6 +713,8 @@
     .ref-role { font-size:0.82rem; color:var(--text-secondary); }
     .ref-email { font-size:0.82rem; }
 
+    h2.grant-heading { margin: 2.25rem 0 1rem; font-size: 1.5rem; line-height: 1.25; text-wrap: balance; }
+    #funding { margin-top: 3rem; }
     .grant-line {
         display:flex; flex-wrap:wrap; align-items:baseline; gap:0.5rem; padding:0.5rem 0;
         border-bottom:1px solid var(--border-color); font-size:0.88rem;
@@ -1293,7 +1293,7 @@
                         <span>식물과학과 · Maeli Melotto 연구실.</span>
                     </p>
                     <p class="hero-affil">
-                        <a class="funding-link" href="#funding" title="연구 지원 내역 보기"><strong>세종과학펠로우십 연구책임자</strong><span aria-hidden="true"> ↓</span></a><span class="hero-funding-source"><span class="hero-funding-separator"> · </span>한국연구재단 (2026–2031)</span>
+                        <a class="funding-link" href="#funding" title="연구과제 수주 실적 보기"><strong>세종과학펠로우십 연구책임자</strong><span aria-hidden="true"> ↓</span></a><span class="hero-funding-source"><span class="hero-funding-separator"> · </span>한국연구재단 (2026–2031)</span>
                         <span class="hero-home-affiliation">경북대학교 박사후연구원</span>
                     </p>
                 </div>
@@ -1833,7 +1833,7 @@
                     </a>
                     <figcaption>
                         <div class="activity-kicker">ISME20 · 뉴질랜드 오클랜드 · 2026년&nbsp;8월</div>
-                        <div class="activity-title oral-label">제20회 국제미생물생태학회(ISME20) 구두발표</div>
+                        <div class="activity-title">제20회 국제미생물생태학회(ISME20) 구두발표</div>
                     </figcaption>
                 </figure>
                 <figure class="activity-photo-card" data-conference-photo="asm-2023-stage">
@@ -1944,7 +1944,7 @@
                     <div class="list-item">
                         <div class="list-item-detail"><span class="conf-type-badge conf-type-badge--poster">포스터</span> 미국미생물학회 (ASM Microbe) 2025, Los Angeles, USA</div>
                     </div>
-                    <div class="list-item"><div class="list-item-detail"><span class="conf-type-badge conf-type-badge--oral">심포지엄 강연</span> KSABC 국제심포지엄 · 제주 · 2026년 6월</div></div>
+                    <div class="list-item"><div class="list-item-detail"><span class="conf-type-badge conf-type-badge--lecture">심포지엄 강연</span> KSABC 국제심포지엄 · 제주 · 2026년 6월</div></div>
                     <div class="list-item"><div class="list-item-detail"><span class="conf-type-badge conf-type-badge--oral">구두</span> 한국환경보건학회 · 광주 · 2025년 11월</div></div>
                     <div class="list-item conf-hidden">
                         <div class="list-item-detail"><span class="conf-type-badge conf-type-badge--oral">구두</span> BK21 연구성과 심포지엄, 2024년 1월 <span class="conf-award-badge">장려상 🥉</span></div>
@@ -1970,13 +1970,15 @@
         </div>
 
         <!-- Grants -->
-        <div id="funding" class="section-header reveal" style="margin-top:3rem;">
-            <h2 class="section-title" style="font-size:1.5rem;">연구 지원</h2>
-        </div>
+        <h2 id="funding" class="section-title grant-heading reveal">연구과제 수주 실적</h2>
         <div class="grants-list reveal">
 <div class="grant-line"><span class="grant-name">세종과학펠로우십</span><span class="grant-meta">한국연구재단 · 연구책임자 · 2026–2031</span><span class="grant-amount">US$89,500 / year</span></div>
 <div class="grant-line"><span class="grant-name">우수 신진연구자 연구지원</span><span class="grant-meta">경북대학교 · 연구책임자 · 2026–2027</span><span class="grant-amount">약 US$7,500</span></div>
 <div class="grant-line"><span class="grant-name">박사과정생 연구장려금</span><span class="grant-meta">한국연구재단 · 연구책임자 · 2023–2025</span><span class="grant-amount">총 약 US$30,200</span></div>
+        </div>
+
+        <h2 class="section-title grant-heading reveal">조교 경력 및 펠로우십</h2>
+        <div class="grants-list reveal">
 <div class="grant-line"><span class="grant-name">대학원 교육조교</span><span class="grant-meta">BK21 FOUR · 2024.05–2025.02</span><span class="grant-amount">총 약 US$3,800</span></div>
 <div class="grant-line"><span class="grant-name">박사과정 펠로우십</span><span class="grant-meta">BK21 FOUR · 2022–2023</span></div>
 <div class="grant-line"><span class="grant-name">연구조교 (3급)</span><span class="grant-meta">경북대학교 · 2023–2024</span></div>
