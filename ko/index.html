@@ -967,34 +967,6 @@
         .isme-feature .isme-title { font-size: 1rem; }
     }
 
-    #about .section-header { text-align: center; margin-bottom: 1.75rem; }
-    .about-intro {
-        max-width: 42rem;
-        margin: 0 auto 2.5rem;
-        text-align: center;
-        text-wrap: balance;
-        overflow-wrap: anywhere;
-        font-size: clamp(1rem, 1.4vw, 1.1rem);
-        font-weight: 450;
-        line-height: 1.7;
-        letter-spacing: -0.022em;
-        color: #606773;
-    }
-    .about-intro p + p { margin-top: 1.15em; }
-    .about-intro strong { color: var(--text-primary); font-weight: 650; }
-    .about-intro .about-lead {
-        font-size: clamp(1.24rem, 2.5vw, 1.75rem);
-        line-height: 1.4;
-        font-weight: 550;
-        letter-spacing: -0.035em;
-        margin-bottom: 1em;
-    }
-    .about-lead strong { font-weight: 700; }
-    .about-intro p > span { display: block; }
-    @media (min-width: 19em) {
-        .about-intro p:not(.about-lead) strong { white-space: nowrap; }
-    }
-
     /* Full-frame academic photographs with captions outside the image. */
     .activity-photo-card a { display: block; }
     /* Row order matches mobile reading order and the gallery controls. */
@@ -1221,8 +1193,8 @@
     .contact-value > .email-list { width: 100%; }
     .email-disclosure-result { display: block; max-width: 100%; padding: 0.35rem 0; min-height: 2.1rem; line-height: 1.65; }
     </style>
-    <link rel="stylesheet" href="../assets/scroll-motion.css?v=e97082b8a1">
-    <script defer src="../assets/scroll-motion.js?v=432117dfdf"></script>
+    <link rel="stylesheet" href="../assets/scroll-motion.css?v=e4967d85b5">
+    <script defer src="../assets/scroll-motion.js?v=e48c680333"></script>
     <link rel="stylesheet" href="../assets/site-controls.css?v=30fc640f9d">
     <link rel="stylesheet" href="../assets/image-viewer.css?v=ceaf56f7ed">
     <script defer src="../assets/site-controls.js?v=5e0a74e719"></script>
@@ -1327,60 +1299,92 @@
         <div class="section-header reveal">
             <h2 class="section-title">연구 소개</h2>
         </div>
-        <div class="about-intro reveal">
-            <p class="about-lead"><strong>환경과 미생물이 작물 건강에</strong> <span>미치는 영향을 연구합니다.</span></p>
-            <p>토양과 하천의 미생물 군집을 조사해 왔습니다. <span>직접 설계한 <strong>식물–미생물 실험</strong>에서는 미생물 조합에 따른 오이의 반응을 비교합니다.</span></p>
-            <p>작물의 변화를 영상으로 측정하고, 식물과 미생물의 <strong>멀티오믹스 데이터</strong>를 함께 분석합니다. <span>실험 설계부터 결과 해석까지 연구팀과 협업하며, 재현&nbsp;가능한 분석 파이프라인을 구축합니다.</span></p>
-            <p>UC&nbsp;Davis에서는 상추에 병이 생길 때 미생물 군집이 어떻게 달라지는지 연구합니다. <span>이 변화가 <strong>농산물 안전성과 인간 건강</strong>에 어떤 의미가 있는지 살펴봅니다.</span></p>
+        <div class="about-intro">
+            <p class="about-lead"><strong>하천에 핀 녹조가</strong> <span>우리 식탁에 어떤 영향을 미칠까요?</span></p>
+            <ol class="research-path" role="list" aria-label="연구 질문의 흐름">
+                <li><strong>하천 환경</strong><span>낙동강 미생물 군집</span></li>
+                <li><strong>녹조와 독소</strong><span>마이크로시스틴</span></li>
+                <li><strong>노출 경로</strong><span>관개수</span></li>
+                <li><strong>토양</strong><span>뿌리 주변 미생물</span></li>
+                <li><strong>작물</strong><span>생장과 질병</span></li>
+                <li><strong>인체 위해성</strong><span>농산물 섭취와 건강</span></li>
+            </ol>
+            <p>낙동강에서 <strong>녹조 독소인 마이크로시스틴</strong> 농도에 따른 미생물 군집의 차이를 비교했습니다. <span>녹조가 핀 물을 농업용수로 쓸 때 토양 미생물과 작물이 어떻게 반응하는지도 연구합니다.</span></p>
+            <p>UC&nbsp;Davis에서는 상추에 병이 생길 때 <strong>잎 표면의 미생물 군집</strong>이 어떻게 달라지는지 연구합니다. <span>이 변화가 농산물 안전성과 사람의 건강에 어떤 의미가 있는지 살펴봅니다.</span></p>
         </div>
         <div class="workflow-track" id="workflow">
             <div class="about-pipeline">
-                <h3 class="pipe-label">연구팀에 기여할 수 있는 일</h3>
-                <p class="pipe-desc">검증할 질문을 세우고, 실험과 재현 가능한 분석을 거쳐 생물학적으로 해석합니다.</p>
-                <ol class="pipe-steps" role="list">
+                <h3 class="pipe-label" id="workflow-title">실험 설계부터 결과 해석까지</h3>
+                <p class="pipe-desc"><span>스크롤하거나 단계를 눌러 사례를 확인하세요.</span><span>단계를 선택하면 연구 사례를 볼 수 있습니다.</span></p>
+                <ol class="pipe-steps" role="list" aria-labelledby="workflow-title">
                     <li class="pipe-step">
-                        <span class="pipe-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.3 18.3A1.8 1.8 0 0 0 5.9 21h12.2a1.8 1.8 0 0 0 1.6-2.7L14 9V3M7.8 13h8.4"/><path d="M11 17h.01M14 18h.01"/></svg>
-                        </span>
-                        <div class="pipe-copy">
-                            <div class="pipe-step-title">실험 설계</div>
-                            <div class="pipe-step-desc">무균 시스템, 포장 시험</div>
+                        <div class="pipe-overview">
+                            <span class="pipe-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.3 18.3A1.8 1.8 0 0 0 5.9 21h12.2a1.8 1.8 0 0 0 1.6-2.7L14 9V3M7.8 13h8.4"/><path d="M11 17h.01M14 18h.01"/></svg></span>
+                            <span class="pipe-copy">
+                                <span class="pipe-step-title">실험 설계</span>
+                                <span class="pipe-step-desc">비교할 조건 정하기</span>
+                            </span>
+                        </div>
+                        <div class="pipe-example">
+                            <span class="pipe-count" aria-hidden="true">01<span> / 05</span></span>
+                            <p>미생물 조합에 따른 오이의 생장 차이를 비교하는 실험을 설계합니다.</p>
+                            <span class="pipe-tools">무균 재배 · 포장 시험</span>
                         </div>
                     </li>
                     <li class="pipe-step">
-                        <span class="pipe-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3c0 10 14 8 14 18M19 3c0 10-14 8-14 18M6 6h12M9 9h6m-6 6h6m-9 3h12"/></svg>
-                        </span>
-                        <div class="pipe-copy">
-                            <div class="pipe-step-title">DNA 추출 &amp; 시퀀싱</div>
-                            <div class="pipe-step-desc">WMS, 앰플리콘, ddPCR</div>
+                        <div class="pipe-overview">
+                            <span class="pipe-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3c0 10 14 8 14 18M19 3c0 10-14 8-14 18M6 6h12M9 9h6m-6 6h6m-9 3h12"/></svg></span>
+                            <span class="pipe-copy">
+                                <span class="pipe-step-title">DNA 분석</span>
+                                <span class="pipe-step-desc">미생물 종류와 양 측정</span>
+                            </span>
+                        </div>
+                        <div class="pipe-example">
+                            <span class="pipe-count" aria-hidden="true">02<span> / 05</span></span>
+                            <p>하천수와 토양의 DNA를 분석해 미생물의 종류와 표적 유전자의 양을 파악합니다.</p>
+                            <span class="pipe-tools">WMS · 앰플리콘 시퀀싱 · ddPCR</span>
                         </div>
                     </li>
                     <li class="pipe-step">
-                        <span class="pipe-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><path d="M6 9v7a2 2 0 0 0 2 2h7M9 6h7a2 2 0 0 1 2 2v3m-2-2 2 2 2-2"/></svg>
-                        </span>
-                        <div class="pipe-copy">
-                            <div class="pipe-step-title">파이프라인 구축</div>
-                            <div class="pipe-step-desc">QIIME2, MAG, eggNOG</div>
+                        <div class="pipe-overview">
+                            <span class="pipe-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><path d="M6 9v7a2 2 0 0 0 2 2h7M9 6h7a2 2 0 0 1 2 2v3m-2-2 2 2 2-2"/></svg></span>
+                            <span class="pipe-copy">
+                                <span class="pipe-step-title">분석 자동화</span>
+                                <span class="pipe-step-desc">같은 기준으로 데이터 처리</span>
+                            </span>
+                        </div>
+                        <div class="pipe-example">
+                            <span class="pipe-count" aria-hidden="true">03<span> / 05</span></span>
+                            <p>시퀀싱 데이터에서 미생물의 종류와 유전자 기능을 분석하는 파이프라인을 만듭니다.</p>
+                            <span class="pipe-tools">QIIME 2 · MAG · eggNOG</span>
                         </div>
                     </li>
                     <li class="pipe-step">
-                        <span class="pipe-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v17h17M8 16v-4m5 4V6m5 10V9"/></svg>
-                        </span>
-                        <div class="pipe-copy">
-                            <div class="pipe-step-title">통계 분석</div>
-                            <div class="pipe-step-desc">R, DESeq2, varpart</div>
+                        <div class="pipe-overview">
+                            <span class="pipe-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v17h17M8 16v-4m5 4V6m5 10V9"/></svg></span>
+                            <span class="pipe-copy">
+                                <span class="pipe-step-title">통계 분석</span>
+                                <span class="pipe-step-desc">변화와 관련된 요인 찾기</span>
+                            </span>
+                        </div>
+                        <div class="pipe-example">
+                            <span class="pipe-count" aria-hidden="true">04<span> / 05</span></span>
+                            <p>흰가루병이 생긴 오이 잎에서 미생물 군집과 대사물질의 시간별 변화를 비교합니다.</p>
+                            <span class="pipe-tools">멀티오믹스 · R · DESeq2 · varpart</span>
                         </div>
                     </li>
                     <li class="pipe-step">
-                        <span class="pipe-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 4 4M6 18l4-4m4-4 4-4m-4 8 4 4M7 5h10M7 19h10"/><circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg>
-                        </span>
-                        <div class="pipe-copy">
-                            <div class="pipe-step-title">AI &amp; 딥러닝</div>
-                            <div class="pipe-step-desc">PyTorch, GNN, YOLO</div>
+                        <div class="pipe-overview">
+                            <span class="pipe-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 4 4M6 18l4-4m4-4 4-4m-4 8 4 4M7 5h10M7 19h10"/><circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg></span>
+                            <span class="pipe-copy">
+                                <span class="pipe-step-title">AI 영상 분석</span>
+                                <span class="pipe-step-desc">작물의 이상 징후 탐지</span>
+                            </span>
+                        </div>
+                        <div class="pipe-example">
+                            <span class="pipe-count" aria-hidden="true">05<span> / 05</span></span>
+                            <p>콩 잎 사진에서 영양 결핍 증상이 나타난 위치를 찾고 결핍 유형을 구분합니다.</p>
+                            <span class="pipe-tools">작물 표현형 분석 · PyTorch · YOLOv8</span>
                         </div>
                     </li>
                 </ol>

@@ -979,7 +979,6 @@
     }
 
     /* Full-frame academic photographs with captions outside the image. */
-    .about-intro { margin-bottom: 2rem; }
     .activity-photo-card a { display: block; }
     /* Row order matches mobile reading order and the gallery controls. */
     .activity-photo-grid {
@@ -1205,8 +1204,8 @@
     .contact-value > .email-list { width: 100%; }
     .email-disclosure-result { display: block; max-width: 100%; padding: 0.35rem 0; min-height: 2.1rem; line-height: 1.65; }
     </style>
-    <link rel="stylesheet" href="assets/scroll-motion.css?v=e97082b8a1">
-    <script defer src="assets/scroll-motion.js?v=432117dfdf"></script>
+    <link rel="stylesheet" href="assets/scroll-motion.css?v=e4967d85b5">
+    <script defer src="assets/scroll-motion.js?v=e48c680333"></script>
     <link rel="stylesheet" href="assets/site-controls.css?v=30fc640f9d">
     <link rel="stylesheet" href="assets/image-viewer.css?v=ceaf56f7ed">
     <script defer src="assets/site-controls.js?v=5e0a74e719"></script>
@@ -1311,58 +1310,92 @@
         <div class="section-header reveal">
             <h2 class="section-title">What I Do</h2>
         </div>
-        <div class="about-intro reveal">
-            <p class="section-subtitle" style="max-width:880px;">I study how environmental conditions and microbial communities shape plant health. I bring together <strong>controlled plant–microbe experiments</strong>, <strong>microbial and host multi-omics</strong>, and <strong>reproducible analysis pipelines</strong> to turn biological questions into experiments and interpretable results. This combination lets me contribute across experimental design, data integration, statistical analysis, and biological interpretation.</p>
-            <p class="section-subtitle" style="max-width:880px;margin-top:1.25rem;">My research spans soil and river microbiomes, gnotobiotic crop systems, and image-based crop phenotyping. At UC Davis, I study lettuce disease and associated microbial communities, asking what these changes may mean for produce safety and, ultimately, human health. I am interested in research roles and collaborations that connect plant biology, microbial ecology, and computational analysis.</p>
+        <div class="about-intro">
+            <p class="about-lead"><strong>How could an algal bloom in a river</strong> <span>affect the food we grow and eat?</span></p>
+            <ol class="research-path" role="list" aria-label="Research questions from river to human health">
+                <li><strong>River ecology</strong><span>Nakdong River</span></li>
+                <li><strong>Blooms &amp; toxins</strong><span>Microcystins</span></li>
+                <li><strong>Exposure</strong><span>Irrigation water</span></li>
+                <li><strong>Soil</strong><span>Root microbiome</span></li>
+                <li><strong>Crops</strong><span>Growth and disease</span></li>
+                <li><strong>Human health</strong><span>Dietary risk</span></li>
+            </ol>
+            <p>I compared microbial communities in the Nakdong River at different levels of <strong>microcystins</strong>, toxins produced by some cyanobacteria. I also study how soil microbes and crops respond to irrigation water affected by blooms.</p>
+            <p>At UC&nbsp;Davis, I study how <strong>microbial communities on lettuce leaves</strong> change with disease and what those changes could mean for produce safety and human health.</p>
         </div>
         <div class="workflow-track" id="workflow">
             <div class="about-pipeline">
-                <h3 class="pipe-label">How I contribute to a research team</h3>
-                <p class="pipe-desc">From a testable question to experiments, reproducible analysis, and biological interpretation.</p>
-                <ol class="pipe-steps" role="list">
+                <h3 class="pipe-label" id="workflow-title">From experiments to interpretation</h3>
+                <p class="pipe-desc"><span>Scroll or select a step to see a research example.</span><span>Select a step to see an example from my research.</span></p>
+                <ol class="pipe-steps" role="list" aria-labelledby="workflow-title">
                     <li class="pipe-step">
-                        <span class="pipe-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.3 18.3A1.8 1.8 0 0 0 5.9 21h12.2a1.8 1.8 0 0 0 1.6-2.7L14 9V3M7.8 13h8.4"/><path d="M11 17h.01M14 18h.01"/></svg>
-                        </span>
-                        <div class="pipe-copy">
-                            <div class="pipe-step-title">Experiment Design</div>
-                            <div class="pipe-step-desc">Gnotobiotic, field trials</div>
+                        <div class="pipe-overview">
+                            <span class="pipe-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.3 18.3A1.8 1.8 0 0 0 5.9 21h12.2a1.8 1.8 0 0 0 1.6-2.7L14 9V3M7.8 13h8.4"/><path d="M11 17h.01M14 18h.01"/></svg></span>
+                            <span class="pipe-copy">
+                                <span class="pipe-step-title">Experiment design</span>
+                                <span class="pipe-step-desc">Define what to compare</span>
+                            </span>
+                        </div>
+                        <div class="pipe-example">
+                            <span class="pipe-count" aria-hidden="true">01<span> / 05</span></span>
+                            <p>I design trials to compare cucumber growth under different combinations of microbes.</p>
+                            <span class="pipe-tools">Gnotobiotic systems · Field trials</span>
                         </div>
                     </li>
                     <li class="pipe-step">
-                        <span class="pipe-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3c0 10 14 8 14 18M19 3c0 10-14 8-14 18M6 6h12M9 9h6m-6 6h6m-9 3h12"/></svg>
-                        </span>
-                        <div class="pipe-copy">
-                            <div class="pipe-step-title">DNA &amp; Sequencing</div>
-                            <div class="pipe-step-desc">WMS, amplicon, ddPCR</div>
+                        <div class="pipe-overview">
+                            <span class="pipe-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3c0 10 14 8 14 18M19 3c0 10-14 8-14 18M6 6h12M9 9h6m-6 6h6m-9 3h12"/></svg></span>
+                            <span class="pipe-copy">
+                                <span class="pipe-step-title">DNA analysis</span>
+                                <span class="pipe-step-desc">Measure microbial DNA</span>
+                            </span>
+                        </div>
+                        <div class="pipe-example">
+                            <span class="pipe-count" aria-hidden="true">02<span> / 05</span></span>
+                            <p>I use DNA from water and soil to identify microbes and quantify target genes.</p>
+                            <span class="pipe-tools">WMS · Amplicon sequencing · ddPCR</span>
                         </div>
                     </li>
                     <li class="pipe-step">
-                        <span class="pipe-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><path d="M6 9v7a2 2 0 0 0 2 2h7M9 6h7a2 2 0 0 1 2 2v3m-2-2 2 2 2-2"/></svg>
-                        </span>
-                        <div class="pipe-copy">
-                            <div class="pipe-step-title">Pipeline Building</div>
-                            <div class="pipe-step-desc">QIIME2, MAG, eggNOG</div>
+                        <div class="pipe-overview">
+                            <span class="pipe-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><path d="M6 9v7a2 2 0 0 0 2 2h7M9 6h7a2 2 0 0 1 2 2v3m-2-2 2 2 2-2"/></svg></span>
+                            <span class="pipe-copy">
+                                <span class="pipe-step-title">Data pipelines</span>
+                                <span class="pipe-step-desc">Reproduce analyses</span>
+                            </span>
+                        </div>
+                        <div class="pipe-example">
+                            <span class="pipe-count" aria-hidden="true">03<span> / 05</span></span>
+                            <p>I build reproducible pipelines to identify microbes and gene functions in sequencing data.</p>
+                            <span class="pipe-tools">QIIME 2 · MAGs · eggNOG</span>
                         </div>
                     </li>
                     <li class="pipe-step">
-                        <span class="pipe-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v17h17M8 16v-4m5 4V6m5 10V9"/></svg>
-                        </span>
-                        <div class="pipe-copy">
-                            <div class="pipe-step-title">Statistics</div>
-                            <div class="pipe-step-desc">R, DESeq2, varpart</div>
+                        <div class="pipe-overview">
+                            <span class="pipe-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v17h17M8 16v-4m5 4V6m5 10V9"/></svg></span>
+                            <span class="pipe-copy">
+                                <span class="pipe-step-title">Statistics</span>
+                                <span class="pipe-step-desc">Compare changes</span>
+                            </span>
+                        </div>
+                        <div class="pipe-example">
+                            <span class="pipe-count" aria-hidden="true">04<span> / 05</span></span>
+                            <p>I track changes in microbes and metabolites on cucumber leaves with powdery mildew.</p>
+                            <span class="pipe-tools">Multi-omics · R · DESeq2 · varpart</span>
                         </div>
                     </li>
                     <li class="pipe-step">
-                        <span class="pipe-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 4 4M6 18l4-4m4-4 4-4m-4 8 4 4M7 5h10M7 19h10"/><circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg>
-                        </span>
-                        <div class="pipe-copy">
-                            <div class="pipe-step-title">AI &amp; Deep Learning</div>
-                            <div class="pipe-step-desc">PyTorch, GNN, YOLO</div>
+                        <div class="pipe-overview">
+                            <span class="pipe-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 4 4M6 18l4-4m4-4 4-4m-4 8 4 4M7 5h10M7 19h10"/><circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg></span>
+                            <span class="pipe-copy">
+                                <span class="pipe-step-title">AI image analysis</span>
+                                <span class="pipe-step-desc">Detect crop symptoms</span>
+                            </span>
+                        </div>
+                        <div class="pipe-example">
+                            <span class="pipe-count" aria-hidden="true">05<span> / 05</span></span>
+                            <p>I use soybean leaf images to locate symptoms and classify nutrient deficiencies.</p>
+                            <span class="pipe-tools">Crop phenotyping · PyTorch · YOLOv8</span>
                         </div>
                     </li>
                 </ol>
